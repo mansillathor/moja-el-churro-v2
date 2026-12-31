@@ -517,6 +517,7 @@ export class GameScene extends Phaser.Scene {
       this.cuenta.bombasJefe = this.cuenta.danoJefe = 0;
       const j = this.jefe = crearJefe(this, this.ordenJefes[(n - 1) % this.ordenJefes.length], n);
       this.mensaje(T('partida.alerta', { jefe: j.nombre }), 1700);
+      this.decir(j.frase);
       this.mostrarPista(j.nombre, j.consejo);
       sfx.alerta();
       this.ponerMusica();
@@ -551,6 +552,12 @@ export class GameScene extends Phaser.Scene {
     // En el reto, los eventos y las bombas pueden no coincidir con la explicación
     if ((this.oleada === 2 && !this.maxBombas) || (this.oleada === 3 && this.evento !== 'lluvia') || (this.oleada === 8 && this.evento !== 'apagon')) return;
     if (pistas[this.oleada]) this.mostrarPista(this.oleada, pistas[this.oleada]);
+  }
+
+  // Frase del jefe al entrar, debajo de su nombre
+  private decir(t: string) {
+    const o = encajar(this.add.text(270, 505, t, { fontFamily: FUENTE, fontSize: '15px', color: '#4a2418', strokeThickness: 6 }).setOrigin(0.5).setDepth(31), 15, 500);
+    this.tweens.add({ targets: o, alpha: 0, delay: 2800, duration: 300, onComplete: () => o.destroy() });
   }
 
   private mostrarPista(clave: number | string, p: string) {

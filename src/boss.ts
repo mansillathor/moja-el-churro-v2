@@ -17,6 +17,7 @@ export type TipoJefe = 'matriz' | 'geoda' | 'prensa';
 export abstract class Jefe {
   abstract readonly nombre: string;
   abstract readonly consejo: string;
+  abstract readonly frase: string; // lo que le dice a Fermín al llegar
   abstract readonly mw: number; // mitad de la caja de colisión
   abstract readonly mh: number;
   readonly o: Phaser.GameObjects.Image;
@@ -73,6 +74,7 @@ export abstract class Jefe {
 class Matriz extends Jefe {
   readonly nombre = T('jefe.cafetera.nombre');
   readonly consejo = T('jefe.cafetera.consejo');
+  readonly frase = T('jefe.cafetera.frase');
   readonly mw = 78; readonly mh = 56;
   private fase = JEFE.tCerrado + 1; private ataque = 0; private quedan = 0; private ritmo = 0; private giro = 0;
 
@@ -118,6 +120,7 @@ const RAYO = { aviso: 1.15, dura: 0.4, ancho: 18 };
 class Geoda extends Jefe {
   readonly nombre = T('jefe.azucarero.nombre');
   readonly consejo = T('jefe.azucarero.consejo');
+  readonly frase = T('jefe.azucarero.frase');
   readonly mw = 58; readonly mh = 58;
   private esquirlas: { o: Phaser.GameObjects.Image; vida: number; vuelve: number; destello: number }[];
   private rayos: { x: number; t: number }[] = [];
@@ -230,6 +233,7 @@ class Geoda extends Jefe {
 class Prensa extends Jefe {
   readonly nombre = T('jefe.inspector.nombre');
   readonly consejo = T('jefe.inspector.consejo');
+  readonly frase = T('jefe.inspector.frase');
   readonly mw = 70; readonly mh = 62;
   estado: 'busca' | 'avisa' | 'cae' | 'clavada' | 'sube' = 'busca';
   private reloj = 2; private xObjetivo = 270; private goteo = 1.2; private seguidos = 0;

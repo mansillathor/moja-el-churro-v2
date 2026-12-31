@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 const ARRIBA = 22, GOLPE = -97; // ángulos de la espumadera
 const Y_CUERPO = -8;
 
-// Churrero con su perol: cuerpo detrás, churros en el aceite y mano que gira con la espumadera
+// Fermín Porras, el churrero, con su perol: cuerpo detrás, churros en el aceite y mano que gira con la espumadera
 export class Brasa extends Phaser.GameObjects.Container {
   private cuerpo: Phaser.GameObjects.Image;
   private martillo: Phaser.GameObjects.Image;

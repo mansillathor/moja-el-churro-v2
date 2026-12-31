@@ -13,7 +13,8 @@ juego.nombre = Moja el churro
 compartir.mensaje = {juego}, reto del {fecha}: {puntos} puntos, oleada {oleada}, combo {combo}. ¿Lo superas?
 
 # ---------- PORTADA ----------
-portada.lema = ¡Que no quede taza sin mojar!
+portada.lema = «¡Que no quede taza sin mojar!»
+portada.firma = Fermín Porras, churrero
 portada.record = Récord: {nombre} {puntos}
 portada.empezar.movil = Toca para empezar
 portada.empezar.teclado = Pulsa Enter para empezar
@@ -70,11 +71,15 @@ consejo.6 = Los botes de azúcar sueltan moscas
 consejo.8 = Tus churros dan luz
 
 # ---------- JEFES ----------
+# La frase es lo que le dicen a Fermín al llegar
 jefe.cafetera.nombre = La Cafetera
+jefe.cafetera.frase = «Fermín, hoy el desayuno lo pongo yo»
 jefe.cafetera.consejo = Ataca cuando abra los ojos
 jefe.azucarero.nombre = El Azucarero
+jefe.azucarero.frase = «Sin mí no eres nadie, Fermín»
 jefe.azucarero.consejo = Rompe los sobres|Huye de los chorros de azúcar
 jefe.inspector.nombre = El Inspector
+jefe.inspector.frase = «Fermín, esto te lo cierro yo»
 jefe.inspector.consejo = Esquiva el sello|Ataca mientras sube
 
 # ---------- MEJORAS QUE CAEN ----------
@@ -104,7 +109,7 @@ carta.racion.nombre = Cuarta ración
 carta.racion.efecto = Tienes una ración más
 
 # ---------- FIN DE LA PARTIDA Y MARCAS ----------
-fin.titulo = Se acabó la masa
+fin.titulo = A Fermín se le acabó la masa
 fin.titulo_reto = Reto del {fecha}
 fin.puntos = {n} puntos
 fin.combo = Combo máximo: {n}
@@ -137,7 +142,7 @@ regla.3.efecto = Empiezas con 3 jarras
 regla.4.nombre = Fuego fuerte
 regla.4.efecto = El aceite se calienta antes
 regla.5.nombre = Pies ligeros
-regla.5.efecto = El churrero corre más
+regla.5.efecto = Fermín corre más
 
 # ---------- LOGROS ----------
 logro.primero.nombre = Primer mojete

@@ -116,7 +116,8 @@ export class IntroScene extends Phaser.Scene {
     const texto = (y: number, t: string, tam: number, color: string) =>
       encajar(this.add.text(270, y, t, { fontFamily: FUENTE, fontSize: `${tam}px`, color, align: 'center', lineSpacing: tam < 14 ? 5 : 10 }).setOrigin(0.5).setDepth(8), tam, 510);
 
-    texto(478, T('portada.lema'), 17, '#8a5436');
+    texto(474, T('portada.lema'), 17, '#8a5436');
+    texto(502, T('portada.firma'), 12, '#d8321e');
     const m = tabla()[0];
     if (m) texto(36, T('portada.record', { nombre: m.nombre, puntos: String(m.puntos).padStart(6, '0') }), 14, '#d8321e');
     this.btnLogros = new Boton(this, 152, 88, 212, 40, T('boton.logros', { n: totalLogros(), total: TODOS.length }), 13, 8);
@@ -133,7 +134,7 @@ export class IntroScene extends Phaser.Scene {
     });
 
     const tactil = esTactil();
-    const p = texto(536, T(tactil ? 'portada.empezar.movil' : 'portada.empezar.teclado'), 16, '#4a2418');
+    const p = texto(543, T(tactil ? 'portada.empezar.movil' : 'portada.empezar.teclado'), 16, '#4a2418');
     this.tweens.add({ targets: p, alpha: 0.15, yoyo: true, repeat: -1, duration: 650, ease: 'Stepped' });
     texto(904, T(tactil ? 'portada.ayuda.movil' : 'portada.ayuda.teclado'), 12, '#4a2418')
       .setStroke('#ffffff', 0).setColor('#ffffff');
