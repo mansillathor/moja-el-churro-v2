@@ -17,6 +17,9 @@ export class Boton {
   get visible() { return this.caja.visible; }
   ver(si: boolean) { this.caja.setVisible(si); this.txt.setVisible(si); }
 
+  /** Borde para la opción elegida con el teclado */
+  marcar(si: boolean) { this.caja.setStrokeStyle(si ? 5 : 0, 0xd8321e); }
+
   /** true si el dedo está encima, con algo de holgura */
   toca(p: Phaser.Input.Pointer) {
     return this.visible && Math.abs(p.x - this.x) < this.w / 2 + 8 && Math.abs(p.y - this.y) < this.h / 2 + 8;

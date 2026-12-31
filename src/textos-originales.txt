@@ -24,7 +24,9 @@ portada.ayuda.teclado = Mover: flechas o A-D   Freír: espacio o G|Chocolatazo: 
 # ---------- BOTONES ----------
 boton.menu = Menú
 boton.seguir = Seguir
-boton.salir = Salir al menú
+boton.reiniciar = Reiniciar juego
+boton.salir = Volver al inicio
+boton.salir_juego = Salir del juego
 boton.logros = Logros {n}/{total}
 boton.reto = Reto diario
 boton.volver = Volver

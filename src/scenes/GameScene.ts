@@ -17,6 +17,7 @@ import { musica } from '../music';
 import { ganarLogro, LOGROS, type Logro } from '../logros';
 import { vibrar } from '../vibrar';
 import { anotar, mejor } from '../records';
+import { salirDelJuego } from '../salir';
 import { eventoDe, planOleada, posicion, type Evento, type PlanRacimo } from '../waves';
 
 interface Enemigo { o: Phaser.GameObjects.Image; tipo: TipoEnemigo; i: number; vida: number; destello: number; recarga: number; picado: { vx: number; vy: number; onda: number } | null; viva: boolean }
@@ -68,7 +69,8 @@ export class GameScene extends Phaser.Scene {
   private sombra!: Phaser.GameObjects.Rectangle;
   private pista!: Phaser.GameObjects.Text;
   private halo!: Phaser.GameObjects.Image; // luz bajo Brasa con el dedo en la franja
-  private btnMenu!: Boton; private btnSeguir!: Boton; private btnSalir!: Boton;
+  private btnMenu!: Boton; private btnSalir!: Boton;
+  private opciones: { b: Boton; hacer: () => void }[] = []; private elegida = 0; // menú de pausa
   private panelPausa!: Phaser.GameObjects.Rectangle;
   private vx = 0; private calor = 0; private bloqueo = 0; private recarga = 0;
   private vidas = 0; private invul = 0; private puntos = 0; private puesto = -1;
@@ -141,7 +143,8 @@ export class GameScene extends Phaser.Scene {
       if (e.code === 'KeyM') this.mensaje(T(alternarSonido() ? 'partida.sonido_no' : 'partida.sonido_si'), 700);
       else if ((e.code === 'KeyP' || e.code === 'Escape') && !this.fin) this.pausar(!this.pausado);
       else if (e.code === 'Escape' && this.puesto < 0) this.salir(); // con marca, antes va el nombre
-      else if (this.eleccion && !this.pausado) this.eleccion.tecla(e.code);
+      else if (this.pausado && !this.fin) this.teclaMenu(e.code);
+      else if (this.eleccion) this.eleccion.tecla(e.code);
       else if (['Enter', 'Space', 'KeyG'].includes(e.code)) this.confirmar();
     });
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
@@ -149,7 +152,7 @@ export class GameScene extends Phaser.Scene {
       if (this.btnCompartir?.toca(p)) { this.dedoCompartir = p.id; return; } // se atiende al levantar el dedo
       if (this.btnSalir.toca(p)) this.salir();
       else if (this.btnMenu.toca(p)) this.pausar(true);
-      else if (this.pausado) { if (this.btnSeguir.toca(p)) this.pausar(false); } // en pausa solo cuentan los botones
+      else if (this.pausado) this.opciones.find(o => o.b.toca(p))?.hacer(); // en pausa solo cuentan los botones
       else if (this.eleccion) this.eleccion.tocar(p);
       else this.confirmar();
     });
@@ -187,8 +190,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private confirmar() {
-    if (this.pausado) this.pausar(false);
-    else if (this.fin && this.finT > 0.8) {
+    if (this.fin && this.finT > 0.8) {
       if (this.puesto >= 0) this.scene.start('Record', { puesto: this.puesto });
       else this.scene.restart({ oleada: 1, diario: this.diario ?? undefined });
     }
@@ -196,15 +198,29 @@ export class GameScene extends Phaser.Scene {
 
   // Vuelve al título; si la puntuación entra en la tabla, antes pide las tres letras
   private salir() {
-    if (this.diario && !this.fin && this.puntos > 0) anotarReto(this.diario, this.puntos, this.oleada);
-    const puesto = this.fin || this.diario ? -1 : anotar(this.puntos);
+    const puesto = this.guardarMarca();
     if (puesto >= 0) this.scene.start('Record', { puesto }); else this.scene.start('Intro');
   }
+
+  // Al dejar una partida a medias, sus puntos también cuentan
+  private guardarMarca() {
+    if (this.diario && !this.fin && this.puntos > 0) anotarReto(this.diario, this.puntos, this.oleada);
+    return this.fin || this.diario ? -1 : anotar(this.puntos);
+  }
+
+  private teclaMenu(tecla: string) {
+    const n = this.opciones.length, d = ['ArrowDown', 'KeyS'].includes(tecla) ? 1 : ['ArrowUp', 'KeyW'].includes(tecla) ? n - 1 : 0;
+    if (d) { this.elegida = (this.elegida + d) % n; sfx.rebote(); this.marcarOpcion(); }
+    else if (['Enter', 'Space', 'KeyG'].includes(tecla)) this.opciones[this.elegida].hacer();
+  }
+  private marcarOpcion() { const tactil = window.matchMedia('(pointer: coarse)').matches; this.opciones.forEach((o, i) => o.b.marcar(i === this.elegida && !tactil)); }
 
   private pausar(si: boolean) {
     this.pausado = si;
     this.panelPausa.setVisible(si);
-    this.btnSeguir.ver(si); this.btnSalir.ver(si); this.btnMenu.ver(!si);
+    for (const o of this.opciones) o.b.ver(si);
+    this.elegida = 0; this.marcarOpcion();
+    this.btnMenu.ver(!si);
     if (si) musica.parar(); else this.ponerMusica();
     this.tweens.killTweensOf(this.aviso);
     this.aviso.setAlpha(1).setScale(1).setPosition(270, si ? 300 : 400).setText(si ? T('partida.pausa') : '');
@@ -882,7 +898,13 @@ export class GameScene extends Phaser.Scene {
     this.aviso = texto(270, 400, '', 24, '#d8321e').setOrigin(0.5).setDepth(40).setStroke('#fff6e8', 9);
     this.panelPausa = this.add.rectangle(270, 465, ANCHO, 430, 0xfff6e8, 0.97).setDepth(39).setVisible(false);
     this.btnMenu = new Boton(this, 270, 27, 84, 34, T('boton.menu'), 13, 31);
-    this.btnSeguir = new Boton(this, 270, 460, 340, 60, T('boton.seguir'), 16, 41, false);
+    const opcion = (i: number, clave: string, hacer: () => void) => ({ b: new Boton(this, 270, 384 + i * 74, 340, 60, T(clave), 16, 41, false), hacer });
+    this.opciones = [
+      opcion(0, 'boton.seguir', () => this.pausar(false)),
+      opcion(1, 'boton.reiniciar', () => { this.guardarMarca(); this.scene.restart({ oleada: 1, diario: this.diario ?? undefined }); }),
+      opcion(2, 'boton.salir', () => this.salir()),
+      opcion(3, 'boton.salir_juego', () => { this.guardarMarca(); salirDelJuego(); }),
+    ];
     this.btnSalir = new Boton(this, 270, 620, 340, 60, T('boton.salir'), 16, 41, false);
   }
 
