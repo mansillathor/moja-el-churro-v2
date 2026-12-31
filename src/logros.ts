@@ -18,7 +18,7 @@ export const LOGROS = {
 export type Logro = keyof typeof LOGROS;
 export const TODOS = Object.keys(LOGROS) as Logro[];
 
-const CLAVE = 'churro.logros';
+const CLAVE = 'churro2.logros';
 
 function cargar(): Set<Logro> {
   try {

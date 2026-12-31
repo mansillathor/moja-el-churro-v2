@@ -2,6 +2,7 @@
 // Con --limpiar quita además los datos ocultos (autor, lugar, programa) de los PNG.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { propias } from './propias.mjs';
 const raiz = fileURLToPath(new URL('.', import.meta.url)), P = raiz + 'personalizar/';
 const nombres = JSON.parse(readFileSync(raiz + 'src/nombres.json', 'utf8'));
 const errores = [], avisos = [];
@@ -20,14 +21,12 @@ const lista = f => {
 
 const FIRMA = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const VALE = new Set([...Object.keys(nombres.imagenes), ...Object.keys(nombres.extras)]);
-let propias = 0;
 for (const f of ver('imagenes')) {
   const n = f.replace(/\.png$/i, '');
   if (n === f) { errores.push(`imagenes/${f}: tiene que ser un PNG. Ábrela en Vista Previa y usa Archivo > Exportar > PNG`); continue; }
   if (!VALE.has(n)) { errores.push(`imagenes/${f}: ese nombre no existe en el juego. Mira la lista en LEEME.txt`); continue; }
   const b = readFileSync(P + 'imagenes/' + f);
   if (!b.subarray(0, 8).equals(FIRMA)) { errores.push(`imagenes/${f}: por dentro no es un PNG, aunque se llame así. Expórtala como PNG`); continue; }
-  propias++;
   const trozos = [FIRMA]; let quitado = false;
   for (let i = 8; i + 12 <= b.length;) {
     const fin = i + 12 + b.readUInt32BE(i), tipo = b.toString('latin1', i + 4, i + 8);
@@ -63,5 +62,5 @@ for (const [c, v] of lista(P + 'volumenes.txt')) {
 
 for (const a of avisos) console.log(`  AVISO  ${a}`);
 for (const e of errores) console.log(`  ERROR  ${e}`);
-console.log(errores.length ? `\nHay ${errores.length} cosa(s) que arreglar.` : `Todo en orden: ${propias} imágenes, ${vistos.size} sonidos tuyos y ${textos.size} textos.`);
+console.log(errores.length ? `\nHay ${errores.length} cosa(s) que arreglar.` : `Todo en orden: ${propias().length} imágenes cambiadas, ${vistos.size} sonidos tuyos y ${textos.size} textos.`);
 process.exit(errores.length ? 1 : 0);

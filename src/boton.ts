@@ -8,8 +8,8 @@ export class Boton {
   private txt: Phaser.GameObjects.Text;
 
   constructor(s: Phaser.Scene, private x: number, private y: number, private w: number, private h: number, t: string, tam: number, depth: number, visible = true) {
-    this.caja = s.add.rectangle(x, y, w, h, 0x231f2a, 0.9).setStrokeStyle(3, 0xff7a1a).setDepth(depth);
-    this.txt = s.add.text(x, y, t, { fontFamily: FUENTE, fontSize: `${tam}px`, color: '#ffffff' }).setOrigin(0.5).setDepth(depth + 1);
+    this.caja = s.add.rectangle(x, y, w, h, 0xffd24a).setRounded(Math.min(h / 2, 22)).setDepth(depth);
+    this.txt = s.add.text(x, y, t, { fontFamily: FUENTE, fontSize: `${tam}px`, color: '#4a2418', strokeThickness: 0 }).setOrigin(0.5).setDepth(depth + 1);
     encajar(this.txt, tam, w - 14);
     this.ver(visible);
   }

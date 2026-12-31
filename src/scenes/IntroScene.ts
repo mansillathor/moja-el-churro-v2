@@ -12,11 +12,11 @@ import { tabla } from '../records';
 
 // Desde dónde entra cada letra: posición inicial y giro
 const ENTRADAS = [
-  { k: 'M', x: -160, y: 120, giro: -200, fx: 139, fy: 184 },
-  { k: 'O', x: 120, y: -200, giro: 160, fx: 226, fy: 184 },
-  { k: 'J', x: 420, y: -200, giro: -160, fx: 313, fy: 184 },
-  { k: 'A', x: ANCHO + 160, y: 160, giro: 200, fx: 400, fy: 184 },
-  { k: 'EL', x: 270, y: ALTO + 160, giro: -120, fx: 270, fy: 278 },
+  { k: 'M', x: -160, y: 120, giro: -200, fx: 128, fy: 214 },
+  { k: 'O', x: 120, y: -200, giro: 160, fx: 234, fy: 214 },
+  { k: 'J', x: 420, y: -200, giro: -160, fx: 325, fy: 214 },
+  { k: 'A', x: ANCHO + 160, y: 160, giro: 200, fx: 414, fy: 214 },
+  { k: 'EL', x: 270, y: ALTO + 160, giro: -120, fx: 270, fy: 296 },
 ];
 
 export class IntroScene extends Phaser.Scene {
@@ -43,7 +43,7 @@ export class IntroScene extends Phaser.Scene {
 
     this.chispas = this.add.particles(0, 0, 'px', {
       speed: { min: 80, max: 380 }, lifespan: { min: 250, max: 650 }, gravityY: 500,
-      scale: { start: 1.6, end: 0 }, tint: [0xffe06a, 0xff7a1a, 0xffffff], emitting: false,
+      scale: { start: 1.6, end: 0 }, tint: [0xffe06a, 0xe8432e, 0xffffff], emitting: false,
     }).setDepth(20);
 
     // Con un "titulo.png" propio entra una sola pieza, en lugar de las letras
@@ -59,7 +59,7 @@ export class IntroScene extends Phaser.Scene {
     });
 
     // CHURRO cae el último, desde "la cámara", con el golpe más fuerte
-    const halo = this.add.image(270, 362, 'brillo').setTint(0xff5a10).setScale(3.6).setAlpha(0).setBlendMode('ADD').setDepth(3);
+    const halo = this.add.image(270, 362, 'brillo').setTint(0xffffff).setScale(4).setAlpha(0).setDepth(3);
     const churro = this.add.image(270, entero ? 300 : 380, entero ? 'titulo' : 'letra_CHURRO').setScale(5).setAlpha(0).setDepth(6);
     const rematar = () => {
       this.choque(270, 362, 50, 0.014);
@@ -116,27 +116,27 @@ export class IntroScene extends Phaser.Scene {
     const texto = (y: number, t: string, tam: number, color: string) =>
       encajar(this.add.text(270, y, t, { fontFamily: FUENTE, fontSize: `${tam}px`, color, align: 'center', lineSpacing: tam < 14 ? 5 : 10 }).setOrigin(0.5).setDepth(8), tam, 510);
 
-    texto(500, T('portada.lema'), 16, '#ffc58a');
+    texto(478, T('portada.lema'), 17, '#8a5436');
     const m = tabla()[0];
-    if (m) texto(36, T('portada.record', { nombre: m.nombre, puntos: String(m.puntos).padStart(6, '0') }), 14, '#ffe06a');
+    if (m) texto(36, T('portada.record', { nombre: m.nombre, puntos: String(m.puntos).padStart(6, '0') }), 14, '#d8321e');
     this.btnLogros = new Boton(this, 152, 88, 212, 40, T('boton.logros', { n: totalLogros(), total: TODOS.length }), 13, 8);
     this.btnReto = new Boton(this, 388, 88, 212, 40, T('boton.reto'), 13, 8);
 
     // Estampa: el churrero en su mostrador y el desayuno que se le viene encima
     this.add.image(270, ALTO, 'fundicion').setOrigin(0.5, 1).setDepth(2);
-    this.add.image(270, 790, 'brillo').setTint(0xff6a14).setAlpha(0.35).setScale(3).setBlendMode('ADD').setDepth(1);
-    this.brasa = new Brasa(this, 270, 752);
+    this.add.image(270, 790, 'brillo').setTint(0xffc23a).setAlpha(0.5).setScale(3).setDepth(1);
+    this.brasa = new Brasa(this, 270, 750);
     this.brasa.setScale(2).setDepth(4);
-    [['aguja', 70, 590], ['brote', 145, 625], ['brote', 395, 625], ['aguja', 470, 590], ['saco', 60, 690], ['saco', 480, 690]].forEach(([k, x, y], i) => {
+    [['aguja', 60, 600], ['brote', 130, 640], ['brote', 410, 640], ['aguja', 480, 600], ['saco', 60, 716], ['saco', 480, 716]].forEach(([k, x, y], i) => {
       const e = this.add.image(x as number, y as number, k as string).setDepth(3);
       if (!REDUCIR_MOVIMIENTO) this.tweens.add({ targets: e, y: (y as number) + 12, yoyo: true, repeat: -1, duration: 900 + i * 90, ease: 'Sine.easeInOut' });
     });
 
     const tactil = esTactil();
-    const p = texto(575, T(tactil ? 'portada.empezar.movil' : 'portada.empezar.teclado'), 16, '#ffffff');
+    const p = texto(536, T(tactil ? 'portada.empezar.movil' : 'portada.empezar.teclado'), 16, '#4a2418');
     this.tweens.add({ targets: p, alpha: 0.15, yoyo: true, repeat: -1, duration: 650, ease: 'Stepped' });
-    texto(908, T(tactil ? 'portada.ayuda.movil' : 'portada.ayuda.teclado'), 12, '#ffe9c8')
-      .setBackgroundColor('#231f2a').setPadding(10, 6, 10, 6);
+    texto(904, T(tactil ? 'portada.ayuda.movil' : 'portada.ayuda.teclado'), 12, '#4a2418')
+      .setStroke('#ffffff', 0).setColor('#ffffff');
   }
 
   update(_t: number, ms: number) {
@@ -145,7 +145,7 @@ export class IntroScene extends Phaser.Scene {
     // El churrero fríe mientras espera
     if (this.brasa && !REDUCIR_MOVIMIENTO) {
       this.ritmo -= dt;
-      if (this.ritmo <= 0) { this.ritmo = 0.8; this.chispas.explode(7, 270, 745); }
+      if (this.ritmo <= 0) { this.ritmo = 0.8; this.chispas.explode(7, 270, 765); }
       this.brasa.animar(this.ritmo / 0.8, true, 0.4, 0);
     }
   }

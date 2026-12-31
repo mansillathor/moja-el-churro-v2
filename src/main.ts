@@ -1,8 +1,11 @@
 import Phaser from 'phaser';
-import '@fontsource/press-start-2p/latin-400.css';
-import { ALTO, ANCHO, FUENTE } from './config';
+import '@fontsource/fredoka/latin-600.css';
+import '@fontsource/fredoka/latin-700.css';
+import { FUENTE } from './config';
 import { cargarImagenes, ponerImagenes } from './imagenes';
 import { T } from './textos';
+import { PANTALLA, prepararPantalla, prepararTextos } from './alta';
+import { cargarDibujos, ponerDibujos } from './dibujos';
 import { crearTexturas } from './textures';
 import { IntroScene } from './scenes/IntroScene';
 import { GameScene } from './scenes/GameScene';
@@ -15,6 +18,7 @@ class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
   create() {
     crearTexturas(this);
+    ponerDibujos(this);
     ponerImagenes(this);
     this.scene.start('Intro');
   }
@@ -22,20 +26,21 @@ class BootScene extends Phaser.Scene {
 
 async function arrancar() {
   document.title = T('juego.nombre');
-  await cargarImagenes();
+  await Promise.all([cargarImagenes(), cargarDibujos()]);
+  prepararTextos();
   // Si la fuente no carga, el juego arranca igual con la de reserva
-  try { await document.fonts.load(`16px ${FUENTE}`, 'A9'); } catch { /* fuente de reserva */ }
+  try { await Promise.all([600, 700].map(p => document.fonts.load(`${p} 16px ${FUENTE}`, 'Añ9'))); } catch { /* fuente de reserva */ }
 
   const juego = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'juego',
-    width: ANCHO,
-    height: ALTO,
-    backgroundColor: '#0b0710',
-    antialias: false,
+    ...PANTALLA,
+    backgroundColor: '#ffeed8',
+    antialias: true,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [BootScene, IntroScene, GameScene, RecordScene, LogrosScene, RetoScene],
   });
+  juego.events.once('ready', () => prepararPantalla(juego));
   // Solo en desarrollo: acceso desde la consola para depurar
   if (import.meta.env.DEV) (window as unknown as { juego: Phaser.Game }).juego = juego;
 }

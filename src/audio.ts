@@ -7,6 +7,7 @@ import volumenes from '../personalizar/volumenes.txt?raw';
 // El navegador no permite sonido hasta la primera pulsación del jugador.
 let ctx: AudioContext | null = null;
 let salida: GainNode | null = null;
+let sala: ConvolverNode | null = null;
 let mudo = false;
 
 const URLS: Record<string, string> = {};
@@ -31,7 +32,11 @@ const controles = new Map<string, GainNode>();
 function control(n: string): AudioNode | null {
   if (!ctx || !salida) return null;
   let g = controles.get(n);
-  if (!g) { g = ctx.createGain(); g.gain.value = volumen(n); g.connect(salida); controles.set(n, g); }
+  if (!g) {
+    g = ctx.createGain(); g.gain.value = volumen(n); g.connect(salida); controles.set(n, g);
+    // Un poco de sala para los efectos del juego; los archivos propios y la música van tal cual
+    if (sala && n !== 'musica' && !URLS[n]) { const e = ctx.createGain(); e.gain.value = 0.16; g.connect(e).connect(sala); }
+  }
   return g;
 }
 function reproducir(b: AudioBuffer, n: string, bucle = false) {
@@ -42,13 +47,28 @@ function reproducir(b: AudioBuffer, n: string, bucle = false) {
   return f;
 }
 
+/** Eco de una sala: ruido que se apaga, algo distinto en cada oído */
+export function crearSala(c: AudioContext, dura: number) {
+  const b = c.createBuffer(2, Math.ceil(c.sampleRate * dura), c.sampleRate);
+  for (const canal of [0, 1]) {
+    const d = b.getChannelData(canal);
+    let suave = 0;
+    for (let i = 0; i < d.length; i++) { const p = i / d.length; suave += ((Math.random() * 2 - 1) - suave) * (0.7 - p * 0.55); d[i] = suave * (1 - p) ** 3; }
+  }
+  const s = c.createConvolver(); s.buffer = b; return s;
+}
+
 export function activarAudio() {
   try {
     if (!ctx) {
       ctx = new AudioContext();
       salida = ctx.createGain();
       salida.gain.value = mudo ? 0 : 0.35;
-      salida.connect(ctx.destination);
+      // Tope final: si coinciden muchos sonidos, los contiene en vez de distorsionar
+      const tope = ctx.createDynamicsCompressor();
+      tope.threshold.value = -9; tope.knee.value = 6; tope.ratio.value = 12; tope.attack.value = 0.002; tope.release.value = 0.15;
+      salida.connect(tope).connect(ctx.destination);
+      sala = crearSala(ctx, 0.9); sala.connect(salida);
       cargarArchivos(ctx);
     }
     if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
@@ -61,16 +81,19 @@ export function alternarSonido(): boolean {
   return mudo;
 }
 
-function tono(tipo: OscillatorType, de: number, a: number, dur: number, vol: number, espera = 0) {
+// Tono con entrada suave (sin chasquido) y, si se pide, filtro para quitarle aspereza
+function tono(tipo: OscillatorType, de: number, a: number, dur: number, vol: number, espera = 0, corte = 0) {
   if (!ctx || !salida || ctx.state !== 'running') return;
   const t = ctx.currentTime + espera;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = tipo;
   o.frequency.setValueAtTime(de, t);
   o.frequency.exponentialRampToValueAtTime(Math.max(20, a), t + dur);
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g).connect(destino ?? salida);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  if (corte) { const q = ctx.createBiquadFilter(); q.type = 'lowpass'; q.frequency.setValueAtTime(corte, t); q.frequency.exponentialRampToValueAtTime(Math.max(120, corte * 0.3), t + dur); o.connect(q).connect(g); } else o.connect(g);
+  g.connect(destino ?? salida);
   o.start(t); o.stop(t + dur);
 }
 
@@ -99,52 +122,69 @@ const chasquidos = (n: number, durante: number, vol: number) => {
   for (let i = 0; i < n; i++) ruido(0.012, azar(vol * 0.5, vol), azar(3500, 8000), { tipo: 'bandpass', espera: azar(0, durante), q: 2 });
 };
 
+// Lámina de madera, como una marimba: cálida y corta
+const lamina = (f: number, vol: number, espera = 0, dur = 0.35) => { tono('sine', f, f, dur, vol, espera); tono('sine', f * 4, f * 4, dur * 0.25, vol * 0.3, espera); tono('sine', f * 9.2, f * 9.2, 0.03, vol * 0.12, espera); };
+// Campanilla de cristal
+const cristal = (f: number, vol: number, espera = 0, dur = 0.7) => { tono('sine', f, f, dur, vol, espera); tono('sine', f * 2.76, f * 2.76, dur * 0.45, vol * 0.35, espera); tono('sine', f * 5.4, f * 5.4, dur * 0.2, vol * 0.14, espera); };
+// Golpe grave y redondo
+const bombazo = (vol: number, dur = 0.35, de = 150, a = 38) => { tono('sine', de, a, dur, vol); tono('triangle', de * 2.4, a * 2, dur * 0.25, vol * 0.4); };
+// Escala pentatónica de la menor: los golpes afinados casan con la música
+const PENTA = [440, 523.25, 587.33, 659.25, 783.99, 880];
+const deEscala = () => PENTA[Math.floor(Math.random() * PENTA.length)];
+
 let ultimoChapoteo = -1;
 
 export const sfx = {
-  // Churro al aceite: chisporrotea más agudo y más vivo con el calor, y así se oye venir el quemado
+  // Churro al aceite: corto y suave, porque suena mucho. Más agudo con el calor: así se oye venir el quemado
   freir: (calor: number) => {
-    ruido(0.11, 0.2 + calor * 0.14, 3200 + calor * 3600, { tipo: 'bandpass', q: 0.8 });
-    chasquidos(calor > 0.6 ? 3 : 1, 0.09, 0.9);
-    tono('triangle', 260 + calor * 260, 180 + calor * 200, 0.06, 0.16);
+    ruido(0.09, 0.15 + calor * 0.12, 2600 + calor * 3600, { tipo: 'bandpass', q: 0.7 });
+    if (calor > 0.6) chasquidos(2, 0.08, 0.6);
+    tono('sine', 330 + calor * 300, 170 + calor * 170, 0.07, 0.2);
   },
-  // La jarra se inclina: gorgoteo que se acelera
-  carga: () => [0, 0.11, 0.2, 0.27, 0.33, 0.38].forEach((t, i) => burbuja(170 + i * 45, 0.4, t, 0.09)),
+  // La jarra se inclina: gorgoteo que se acelera sobre un aire que sube
+  carga: () => { [0, 0.1, 0.18, 0.25, 0.31, 0.36, 0.4].forEach((t, i) => burbuja(180 + i * 42, 0.34, t, 0.09)); ruido(0.5, 0.25, 400, { tipo: 'bandpass', a: 3200, ataque: 0.4 }); },
   chocolatazo: () => {
-    ruido(1, 1.1, 2600, { a: 180 }); tono('sine', 170, 30, 0.8, 0.75);            // ¡chof!
-    ruido(0.7, 0.5, 500, { espera: 0.18, a: 1500, ataque: 0.2 });                // ola que resbala
-    for (let i = 0; i < 9; i++) burbuja(azar(180, 520), 0.26, 0.3 + i * 0.09);   // goteo final
+    bombazo(1, 0.8, 170, 30); ruido(0.9, 0.95, 3200, { a: 160 });                 // ¡chof!
+    ruido(0.9, 0.4, 420, { espera: 0.15, a: 1700, ataque: 0.25 });               // ola que resbala
+    [220, 330, 440].forEach(f => tono('triangle', f, f * 0.5, 0.7, 0.12, 0.02, 1400));
+    for (let i = 0; i < 9; i++) burbuja(azar(200, 560), 0.2, 0.32 + i * 0.085);  // goteo final
   },
-  mejora: () => [523, 659, 784, 1047].forEach((f, i) => { tono('triangle', f, f, 0.16, 0.3, i * 0.06); tono('sine', f * 3, f * 3, 0.08, 0.06, i * 0.06); }),
-  // Cucurucho de papel que se arruga
-  escudo: () => { for (let i = 0; i < 6; i++) ruido(0.05, azar(0.6, 1.1), azar(1800, 4500), { tipo: 'bandpass', espera: i * 0.035 }); tono('triangle', 520, 240, 0.18, 0.3); },
+  mejora: () => { [523.25, 659.25, 783.99, 987.77, 1318.5].forEach((f, i) => lamina(f, 0.26, i * 0.065, 0.4)); cristal(2093, 0.07, 0.33, 0.6); ruido(0.4, 0.07, 5000, { tipo: 'highpass', ataque: 0.25 }); },
+  // Cucurucho de papel que se arruga y un aire que se va
+  escudo: () => { for (let i = 0; i < 6; i++) ruido(0.05, azar(0.5, 0.9), azar(1800, 4500), { tipo: 'bandpass', espera: i * 0.035 }); bombazo(0.35, 0.22, 260, 90); ruido(0.4, 0.2, 2400, { tipo: 'bandpass', a: 500 }); },
   // Chorro de azúcar cayendo sobre el mostrador
-  rayo: () => { ruido(0.55, 0.45, 7500, { tipo: 'highpass', a: 3500, ataque: 0.05 }); ruido(0.45, 0.3, 1400, { tipo: 'bandpass' }); tono('triangle', 700, 160, 0.3, 0.2); },
-  // Sellazo del Inspector: golpe de madera y papeles
-  aplasta: () => { ruido(0.35, 1.3, 500); tono('square', 120, 38, 0.28, 0.5); tono('triangle', 330, 210, 0.12, 0.4); ruido(0.3, 0.3, 4200, { tipo: 'bandpass', espera: 0.12 }); },
-  alerta: () => [0, 0.35, 0.7].forEach(t => { tono('sawtooth', 392, 370, 0.18, 0.28, t); tono('sawtooth', 294, 277, 0.2, 0.28, t + 0.14); }),
-  // Loza que no cede
-  rebote: () => { tono('triangle', 1250, 1180, 0.05, 0.16); tono('sine', 2900, 2850, 0.03, 0.06); },
-  // Churro que entra en la taza: ¡plop!
-  mojar: () => { burbuja(azar(300, 380), 0.36); ruido(0.05, 0.16, 1300, { espera: 0.02 }); },
-  // Taza vencida: chapoteo y tintineo de loza
+  rayo: () => { ruido(0.6, 0.42, 7000, { tipo: 'highpass', a: 3200, ataque: 0.04 }); ruido(0.5, 0.35, 1300, { tipo: 'bandpass' }); bombazo(0.4, 0.4, 130, 45); },
+  // Sellazo del Inspector: peso, madera y papeles que vuelan
+  aplasta: () => { bombazo(1.1, 0.5, 140, 32); ruido(0.18, 1.1, 1100, { a: 250 }); lamina(196, 0.4, 0, 0.16); ruido(0.35, 0.22, 4000, { tipo: 'bandpass', espera: 0.1 }); },
+  // Entra un jefe: dos golpes graves de cine
+  alerta: () => [0, 0.55].forEach((t, i) => {
+    for (const f of [55, 110.4, 164.8, 220.9]) tono('sawtooth', f * (i ? 0.944 : 1), f * (i ? 0.94 : 0.995), 0.6 + i * 0.4, 0.2, t, 1500);
+    tono('sine', 110, 36, 0.4, 0.6, t);
+  }),
+  // Toque seco de madera: también son los botones
+  rebote: () => { lamina(880, 0.16, 0, 0.08); ruido(0.02, 0.14, 2600, { tipo: 'bandpass' }); },
+  // Churro que entra en la taza: ¡plop!, afinado con la música
+  mojar: () => { burbuja(deEscala() * 0.75, 0.3, 0, 0.06); ruido(0.04, 0.12, 1500, { espera: 0.015 }); },
+  // Taza vencida: chapoteo y nota de marimba
   chapoteo: () => {
     // Si caen varias a la vez, suena como una sola: así no satura con el chocolatazo
     const ahora = ctx?.currentTime ?? 0;
     if (Math.abs(ahora - ultimoChapoteo) < 0.04) return;
     ultimoChapoteo = ahora;
-    ruido(0.2, 0.36, 2400, { a: 500 }); burbuja(azar(220, 300), 0.24, 0.02, 0.1); burbuja(azar(380, 520), 0.14, 0.09); tono('triangle', azar(1900, 2300), 1800, 0.07, 0.07, 0.03);
+    ruido(0.18, 0.3, 2600, { a: 450 }); burbuja(azar(220, 300), 0.22, 0.015, 0.1); lamina(deEscala() * 2, 0.13, 0.02, 0.25);
   },
-  dano: () => { ruido(0.4, 1, 900, { a: 200 }); tono('square', 220, 60, 0.4, 0.35); tono('triangle', 1500, 900, 0.12, 0.25); },
-  // Aceite quemado: siseo largo con chasquidos
-  sobrecarga: () => { ruido(1, 0.4, 5200, { tipo: 'bandpass', a: 2400, q: 0.6 }); chasquidos(12, 0.6, 0.9); tono('square', 440, 165, 0.3, 0.2); },
-  // Campanilla del mostrador
-  listo: () => { tono('sine', 1568, 1560, 0.35, 0.28); tono('sine', 3136, 3120, 0.2, 0.1); tono('sine', 1568, 1560, 0.3, 0.2, 0.12); },
-  golpe: () => { ruido(0.2, 0.7, 1100, { a: 300 }); tono('triangle', 170, 50, 0.28, 0.55); burbuja(300, 0.3, 0.05); },
-  // Toque de charanga
-  oleada: () => [392, 523, 659, 784].forEach((f, i) => { tono('sawtooth', f, f, i === 3 ? 0.3 : 0.1, 0.11, i * 0.1); tono('square', f / 2, f / 2, i === 3 ? 0.3 : 0.1, 0.08, i * 0.1); }),
-  // La charanga se desinfla
-  fin: () => [392, 370, 349, 330].forEach((f, i) => tono('sawtooth', f, f * (i === 3 ? 0.72 : 0.97), i === 3 ? 0.9 : 0.26, 0.2, i * 0.28)),
+  dano: () => { bombazo(0.9, 0.4, 190, 40); ruido(0.3, 0.7, 1600, { a: 200 }); tono('sawtooth', 330, 98, 0.45, 0.22, 0, 1600); },
+  // Aceite quemado: siseo largo con chasquidos y un bajón
+  sobrecarga: () => { ruido(1, 0.38, 5200, { tipo: 'bandpass', a: 1800, q: 0.6 }); chasquidos(12, 0.6, 0.8); tono('sawtooth', 294, 73, 0.5, 0.2, 0, 1200); },
+  // Aceite listo y subida de combo
+  listo: () => { cristal(1318.5, 0.16, 0, 0.5); cristal(1760, 0.18, 0.09, 0.7); },
+  golpe: () => { bombazo(0.75, 0.28, 180, 48); ruido(0.12, 0.5, 1500, { a: 300 }); burbuja(300, 0.2, 0.04); },
+  oleada: () => { ruido(0.4, 0.16, 700, { tipo: 'bandpass', a: 5000, ataque: 0.32 }); [440, 659.25, 880].forEach((f, i) => lamina(f, 0.24, 0.12 + i * 0.09, 0.4)); },
+  // Se apagan las luces: acorde que cae despacio
+  fin: () => {
+    [[440, 523.25, 659.25], [392, 493.88, 587.33], [349.23, 440, 523.25]].forEach((ac, i) => ac.forEach(f => { tono('triangle', f, f, i === 2 ? 1.6 : 0.5, 0.13, i * 0.36, 1800); }));
+    tono('sine', 87.3, 86, 1.6, 0.4, 0.72);
+  },
 };
 
 // Cada efecto pasa por su volumen y, si hay archivo propio, suena el archivo
@@ -178,29 +218,8 @@ export const musicaArchivo = {
   quitar() { cancion?.f.stop(); cancion = null; },
 };
 
-// Nota programada en un instante exacto, para la música
-let soplo: AudioBuffer | null = null;
-export function nota(tipo: OscillatorType | 'kick' | 'caja' | 'plato', f: number, dur: number, vol: number, t: number, corte = 0) {
-  if (!ctx || !salida) return;
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  g.connect(control('musica') ?? salida);
-  if (tipo === 'caja' || tipo === 'plato') {
-    if (!soplo) {
-      soplo = ctx.createBuffer(1, ctx.sampleRate / 4, ctx.sampleRate);
-      const d = soplo.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    }
-    const s = ctx.createBufferSource(), q = ctx.createBiquadFilter();
-    s.buffer = soplo; q.type = 'highpass'; q.frequency.value = tipo === 'caja' ? 1400 : 7000;
-    s.connect(q).connect(g); s.start(t); s.stop(t + dur);
-    return;
-  }
-  const o = ctx.createOscillator();
-  o.type = tipo === 'kick' ? 'sine' : tipo;
-  if (tipo === 'kick') { o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + dur); } else o.frequency.value = f;
-  if (corte) { const q = ctx.createBiquadFilter(); q.type = 'lowpass'; q.frequency.value = corte; o.connect(q).connect(g); } else o.connect(g);
-  o.start(t); o.stop(t + dur);
-}
-nota.ahora = () => (ctx && ctx.state === 'running' ? ctx.currentTime : null);
+/** Lo que necesita music.ts: el reloj de audio y la salida con el volumen de la música */
+export const motor = {
+  get ctx() { return ctx && ctx.state === 'running' ? ctx : null; },
+  get salida() { return control('musica'); },
+};

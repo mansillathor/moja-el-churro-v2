@@ -5,7 +5,7 @@ import { T } from './textos';
 export const ANCHO = 540;
 export const ALTO = 960;
 export const PIXEL = 3; // cada píxel del arte ocupa 3x3 en pantalla
-export const FUENTE = '"Press Start 2P", monospace';
+export const FUENTE = 'Fredoka, ui-rounded, sans-serif';
 export const SUELO_Y = 836; // si un enemigo llega aquí, daña la fundición
 
 // Con el dedo o el ratón por debajo de esta altura, Brasa se mueve sin forjar
@@ -43,11 +43,11 @@ export const MARTILLAZO = {
 
 export type TipoMejora = 'abanico' | 'fuelle' | 'perfora' | 'temple' | 'martillo';
 export const MEJORAS: Record<TipoMejora, { nombre: string; dura: number; color: number }> = {
-  abanico: { nombre: T('mejora.abanico'), dura: 7, color: 0xffe06a },
-  fuelle: { nombre: T('mejora.aceite'), dura: 7, color: 0x5fd8ff },
-  perfora: { nombre: T('mejora.crujiente'), dura: 7, color: 0xd08bff },
-  temple: { nombre: T('mejora.escudo'), dura: 0, color: 0xe8edf2 },   // dura hasta el primer golpe
-  martillo: { nombre: T('mejora.bomba'), dura: 0, color: 0xff7a1a },
+  abanico: { nombre: T('mejora.abanico'), dura: 7, color: 0xf2a900 },
+  fuelle: { nombre: T('mejora.aceite'), dura: 7, color: 0x1f9bd0 },
+  perfora: { nombre: T('mejora.crujiente'), dura: 7, color: 0x9a5be0 },
+  temple: { nombre: T('mejora.escudo'), dura: 0, color: 0x6f86a8 },   // dura hasta el primer golpe
+  martillo: { nombre: T('mejora.bomba'), dura: 0, color: 0xe8632e },
 };
 export const BAJAS_POR_MEJORA = 26; // cae una mejora cada 26 enemigos, más o menos
 
@@ -60,12 +60,12 @@ export const COMBO = {
 // Mejoras para toda la partida: se elige una tras cada jefe
 export type TipoPermanente = 'fuelles' | 'ancha' | 'rojo' | 'tiempo' | 'bomba' | 'fuego';
 export const PERMANENTES: Record<TipoPermanente, { nombre: string; efecto: string; max: number; valor: number; color: number }> = {
-  fuelles: { nombre: T('carta.freidora.nombre'), efecto: T('carta.freidora.efecto'), max: 3, valor: 0.2, color: 0x5fd8ff }, // +20% por nivel
-  ancha: { nombre: T('carta.masa.nombre'), efecto: T('carta.masa.efecto'), max: 2, valor: 7, color: 0xffe06a },            // px por lado
-  rojo: { nombre: T('carta.fuego.nombre'), efecto: T('carta.fuego.efecto'), max: 2, valor: 0.07, color: 0xff4a12 },            // baja el umbral
-  tiempo: { nombre: T('carta.mano.nombre'), efecto: T('carta.mano.efecto'), max: 2, valor: 0.35, color: 0xd08bff },        // +35% por nivel
-  bomba: { nombre: T('carta.jarra.nombre'), efecto: T('carta.jarra.efecto'), max: 1, valor: 1, color: 0xff7a1a },
-  fuego: { nombre: T('carta.racion.nombre'), efecto: T('carta.racion.efecto'), max: 1, valor: 1, color: 0xffb030 },
+  fuelles: { nombre: T('carta.freidora.nombre'), efecto: T('carta.freidora.efecto'), max: 3, valor: 0.2, color: 0x1f9bd0 }, // +20% por nivel
+  ancha: { nombre: T('carta.masa.nombre'), efecto: T('carta.masa.efecto'), max: 2, valor: 7, color: 0xf2a900 },            // px por lado
+  rojo: { nombre: T('carta.fuego.nombre'), efecto: T('carta.fuego.efecto'), max: 2, valor: 0.07, color: 0xd8321e },            // baja el umbral
+  tiempo: { nombre: T('carta.mano.nombre'), efecto: T('carta.mano.efecto'), max: 2, valor: 0.35, color: 0x9a5be0 },        // +35% por nivel
+  bomba: { nombre: T('carta.jarra.nombre'), efecto: T('carta.jarra.efecto'), max: 1, valor: 1, color: 0xe8632e },
+  fuego: { nombre: T('carta.racion.nombre'), efecto: T('carta.racion.efecto'), max: 1, valor: 1, color: 0xd98a00 },
 };
 
 export const JEFE = {
@@ -98,11 +98,11 @@ export const DANO_COSTRA = { normal: 0.6, rojo: 2 };
 export const LLUVIA = { dura: 13, cada: 0.85, cadaMin: 0.4, vel: 150, menaCada: 8 };
 
 // El escenario cambia tras cada jefe
-export const SECTORES = [
-  { nombre: T('lugar.1'), fondo: 0x0b0710, nube: 0x4a2a7a, estrellas: 0xffffff },
-  { nombre: T('lugar.2'), fondo: 0x160609, nube: 0xb0301c, estrellas: 0xffc0a0 },
-  { nombre: T('lugar.3'), fondo: 0x0c1014, nube: 0x4a6a7c, estrellas: 0xc8dce8 },
-  { nombre: T('lugar.4'), fondo: 0x07100a, nube: 0x3f8a2c, estrellas: 0xd0ffa8 },
+export const SECTORES = [ // el color de cada uno está en dibujos.ts
+  { nombre: T('lugar.1') },
+  { nombre: T('lugar.2') },
+  { nombre: T('lugar.3') },
+  { nombre: T('lugar.4') },
 ];
 
 export const OLEADAS = {

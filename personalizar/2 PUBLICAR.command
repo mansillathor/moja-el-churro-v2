@@ -3,17 +3,17 @@
 cd "$(dirname "$0")/.." || exit 1
 export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 CUENTA=mansillathor
-WEB=https://mansillathor.github.io/moja-el-churro/
+WEB=https://mansillathor.github.io/moja-el-churro-v2/
 fin() { echo; echo "$1"; echo; read -r -p "Pulsa Enter para cerrar."; exit "$2"; }
 clear 2>/dev/null
 echo "REVISANDO LA CARPETA..."
 node comprobar.mjs --limpiar || fin "NO SE HA PUBLICADO NADA. Arregla lo de arriba y vuelve a intentarlo." 1
 [ -d node_modules ] || npm ci
-npm run build >/tmp/moja-build.log 2>&1 || { tail -20 /tmp/moja-build.log; fin "NO SE HA PUBLICADO NADA: el juego no compila." 1; }
+npm run build >/tmp/moja-v2-build.log 2>&1 || { tail -20 /tmp/moja-v2-build.log; fin "NO SE HA PUBLICADO NADA: el juego no compila." 1; }
 
 [ "$(git branch --show-current)" = main ] || fin "NO SE HA PUBLICADO NADA: el proyecto no está en la rama main." 1
 git diff --cached --quiet || fin "NO SE HA PUBLICADO NADA: hay otros cambios a medias en el proyecto." 1
-[ -z "$(git status --porcelain -- src public index.html package.json package-lock.json vite.config.ts)" ] || fin "NO SE HA PUBLICADO NADA: hay cambios del código sin terminar. Pide que se publiquen antes." 1
+[ -z "$(git status --porcelain -- src public index.html package.json package-lock.json vite.config.ts propias.mjs)" ] || fin "NO SE HA PUBLICADO NADA: hay cambios del código sin terminar. Pide que se publiquen antes." 1
 git add personalizar
 if git diff --cached --quiet && [ -z "$(git log origin/main..main --oneline)" ]; then fin "No hay cambios que publicar." 0; fi
 echo; echo "SE VA A PUBLICAR:"; git -c core.quotepath=off diff --cached --name-status | sed 's/^M/  cambiado /;s/^A/  nuevo    /;s/^D/  borrado  /'

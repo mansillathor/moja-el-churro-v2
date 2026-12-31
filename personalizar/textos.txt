@@ -4,164 +4,163 @@
 #   |        salto de línea
 #   {n}      un número o un nombre que pone el juego: no lo borres
 #   #        las líneas que empiezan así son notas, el juego no las lee
-# Da igual que escribas en minúsculas o con tildes: el juego lo pasa a mayúsculas
-# sin tilde (la letra del juego las dibuja mal). La Ñ sí funciona, aunque sale algo apretada.
+# Valen mayúsculas, minúsculas, tildes y eñes: sale tal como lo escribas.
 # Si un texto es muy largo, se encoge solo para caber.
 # Si borras una línea, vuelve el texto original.
 
-# ---------- NOMBRE DEL JUEGO Y MENSAJE AL COMPARTIR (aquí sí valen tildes y minúsculas) ----------
+# ---------- NOMBRE DEL JUEGO Y MENSAJE AL COMPARTIR ----------
 juego.nombre = Moja el churro
 compartir.mensaje = {juego}, reto del {fecha}: {puntos} puntos, oleada {oleada}, combo {combo}. ¿Lo superas?
 
 # ---------- PORTADA ----------
-portada.lema = QUE NO QUEDE TAZA SIN MOJAR
-portada.record = RECORD: {nombre} {puntos}
-portada.empezar.movil = TOCA PARA|EMPEZAR
-portada.empezar.teclado = PULSA ENTER|PARA EMPEZAR
-portada.ayuda.movil = DEDO ABAJO: SOLO MOVER|DEDO ARRIBA: MOVER Y FREIR|CHOCOLATAZO: TOCA LA JARRA
-portada.ayuda.teclado = MOVER: FLECHAS O A-D|FREIR: ESPACIO O G|CHOCOLATAZO: B O H|P: PAUSA  M: SONIDO  L: LOGROS|R: RETO DIARIO  1, 2, 3: PROBAR JEFES
+portada.lema = ¡Que no quede taza sin mojar!
+portada.record = Récord: {nombre} {puntos}
+portada.empezar.movil = Toca para empezar
+portada.empezar.teclado = Pulsa Enter para empezar
+portada.ayuda.movil = Dedo abajo: solo mover|Dedo arriba: mover y freír|Chocolatazo: toca la jarra
+portada.ayuda.teclado = Mover: flechas o A-D   Freír: espacio o G|Chocolatazo: B o H   Pausa: P   Sonido: M|Logros: L   Reto: R   Probar jefes: 1, 2, 3
 
 # ---------- BOTONES ----------
-boton.menu = MENU
-boton.seguir = SEGUIR
-boton.salir = SALIR AL MENU
-boton.logros = LOGROS {n}/{total}
-boton.reto = RETO DIARIO
-boton.volver = VOLVER
-boton.jugar = JUGAR
-boton.compartir = COMPARTIR
-boton.guardar = GUARDAR
-boton.repetir = JUGAR OTRA VEZ
+boton.menu = Menú
+boton.seguir = Seguir
+boton.salir = Salir al menú
+boton.logros = Logros {n}/{total}
+boton.reto = Reto diario
+boton.volver = Volver
+boton.jugar = Jugar
+boton.compartir = Compartir
+boton.guardar = Guardar
+boton.repetir = Jugar otra vez
 
 # ---------- DURANTE LA PARTIDA ----------
-partida.oleada = OLEADA {n}
-partida.pausa = PAUSA
-partida.combo = COMBO x{n}
-partida.logro = LOGRO: {nombre}
-partida.alerta = ¡ALERTA!||{jefe}
-partida.jefe_vencido = JEFE EMPAPADO||+1 RACION
-partida.jefe_vencido_bomba = JEFE EMPAPADO||+1 RACION  +1 JARRA
-partida.sonido_si = SONIDO: ON
-partida.sonido_no = SONIDO: OFF
-partida.copiado = COPIADO: PEGALO DONDE QUIERAS
-partida.no_copiado = NO SE HA PODIDO COPIAR
-calor.normal = ACEITE
-calor.a_punto = EN SU PUNTO x2
-calor.quemado = ¡ACEITE QUEMADO!
+partida.oleada = Oleada {n}
+partida.pausa = Pausa
+partida.combo = Combo x{n}
+partida.logro = Logro: {nombre}
+partida.alerta = ¡Alerta!||{jefe}
+partida.jefe_vencido = ¡Jefe empapado!||+1 ración
+partida.jefe_vencido_bomba = ¡Jefe empapado!||+1 ración  +1 jarra
+partida.sonido_si = Sonido activado
+partida.sonido_no = Sonido apagado
+partida.copiado = Copiado: pégalo donde quieras
+partida.no_copiado = No se ha podido copiar
+calor.normal = Aceite
+calor.a_punto = ¡En su punto! x2
+calor.quemado = ¡Aceite quemado!
 
 # ---------- OLEADAS ESPECIALES ----------
-evento.lluvia = LLUVIA|DE TERRONES
-evento.apagon = APAGON
-evento.enjambre = NUBE DE MOSCAS
+evento.lluvia = Lluvia|de terrones
+evento.apagon = Apagón
+evento.enjambre = Nube de moscas
 
 # ---------- LUGARES (cambian cada cinco oleadas) ----------
-lugar.1 = PLAZA DEL PUEBLO
-lugar.2 = LA VERBENA
-lugar.3 = LA MADRUGADA
-lugar.4 = LA RESACA
+lugar.1 = Plaza del pueblo
+lugar.2 = La verbena
+lugar.3 = La madrugada
+lugar.4 = La resaca
 
 # ---------- CONSEJOS QUE SALEN LA PRIMERA VEZ ----------
-consejo.1.movil = DEDO ARRIBA: MOVER Y FREIR|DEDO ABAJO: SOLO MOVER|SIN RACIONES, SE CIERRA
-consejo.1.teclado = ESPACIO PARA FREIR|SIN RACIONES, SE CIERRA
-consejo.2.movil = CHOCOLATAZO: TOCA LA JARRA|EMPAPA Y PARALIZA A TODOS
-consejo.2.teclado = CHOCOLATAZO: TECLA B|EMPAPA Y PARALIZA A TODOS
-consejo.3 = ESQUIVA LOS TERRONES|LOS DORADOS DAN MEJORAS
-consejo.4 = PAN DURO: ACEITE EN SU PUNTO|SI TE PASAS, SE QUEMA
-consejo.6 = LOS BOTES DE AZUCAR SUELTAN MOSCAS
-consejo.8 = TUS CHURROS DAN LUZ
+consejo.1.movil = Dedo arriba: mover y freír|Dedo abajo: solo mover|Sin raciones, se cierra
+consejo.1.teclado = Espacio para freír|Sin raciones, se cierra
+consejo.2.movil = Chocolatazo: toca la jarra|Empapa y paraliza a todos
+consejo.2.teclado = Chocolatazo: tecla B|Empapa y paraliza a todos
+consejo.3 = Esquiva los terrones|Los dorados dan mejoras
+consejo.4 = Pan duro: aceite en su punto|Si te pasas, se quema
+consejo.6 = Los botes de azúcar sueltan moscas
+consejo.8 = Tus churros dan luz
 
 # ---------- JEFES ----------
-jefe.cafetera.nombre = LA CAFETERA
-jefe.cafetera.consejo = ATACA CUANDO ABRA LOS OJOS
-jefe.azucarero.nombre = EL AZUCARERO
-jefe.azucarero.consejo = ROMPE LOS SOBRES|HUYE DE LOS CHORROS DE AZUCAR
-jefe.inspector.nombre = EL INSPECTOR
-jefe.inspector.consejo = ESQUIVA EL SELLO|ATACA MIENTRAS SUBE
+jefe.cafetera.nombre = La Cafetera
+jefe.cafetera.consejo = Ataca cuando abra los ojos
+jefe.azucarero.nombre = El Azucarero
+jefe.azucarero.consejo = Rompe los sobres|Huye de los chorros de azúcar
+jefe.inspector.nombre = El Inspector
+jefe.inspector.consejo = Esquiva el sello|Ataca mientras sube
 
 # ---------- MEJORAS QUE CAEN ----------
-mejora.abanico = ABANICO DE CHURROS
-mejora.aceite = ACEITE FRESCO
-mejora.crujiente = CHURROS CRUJIENTES
-mejora.escudo = CUCURUCHO DE PAPEL
-mejora.bomba = +1 CHOCOLATE
+mejora.abanico = Abanico de churros
+mejora.aceite = Aceite fresco
+mejora.crujiente = Churros crujientes
+mejora.escudo = Cucurucho de papel
+mejora.bomba = +1 chocolate
 
 # ---------- MEJORAS A ELEGIR TRAS UN JEFE ----------
-eleccion.titulo = ELIGE UNA MEJORA
-eleccion.subtitulo = DURA TODA LA PARTIDA
-eleccion.nivel = NIVEL {n} DE {max}
-eleccion.ayuda.movil = TOCA UNA
-eleccion.ayuda.teclado = W-S O FLECHAS, ELIGE CON G O ENTER
-carta.freidora.nombre = FREIDORA NUEVA
-carta.freidora.efecto = EL ACEITE SE ENFRIA ANTES
-carta.masa.nombre = DOBLE DE MASA
-carta.masa.efecto = CHURROS MAS ANCHOS
-carta.fuego.nombre = FUEGO VIVO
-carta.fuego.efecto = LLEGAS ANTES AL PUNTO
-carta.mano.nombre = BUENA MANO
-carta.mano.efecto = LAS MEJORAS DURAN MAS
-carta.jarra.nombre = TERCERA JARRA
-carta.jarra.efecto = LLEVAS UN CHOCOLATE MAS
-carta.racion.nombre = CUARTA RACION
-carta.racion.efecto = TIENES UNA RACION MAS
+eleccion.titulo = Elige una mejora
+eleccion.subtitulo = Dura toda la partida
+eleccion.nivel = Nivel {n} de {max}
+eleccion.ayuda.movil = Toca una
+eleccion.ayuda.teclado = Muévete con W-S o flechas, elige con G o Enter
+carta.freidora.nombre = Freidora nueva
+carta.freidora.efecto = El aceite se enfría antes
+carta.masa.nombre = Doble de masa
+carta.masa.efecto = Churros más anchos
+carta.fuego.nombre = Fuego vivo
+carta.fuego.efecto = Llegas antes al punto
+carta.mano.nombre = Buena mano
+carta.mano.efecto = Las mejoras duran más
+carta.jarra.nombre = Tercera jarra
+carta.jarra.efecto = Llevas un chocolate más
+carta.racion.nombre = Cuarta ración
+carta.racion.efecto = Tienes una ración más
 
 # ---------- FIN DE LA PARTIDA Y MARCAS ----------
-fin.titulo = SE ACABO LA MASA
-fin.titulo_reto = RETO DEL {fecha}
-fin.puntos = {n} PUNTOS
-fin.combo = COMBO MAXIMO: {n}
-fin.mejor_hoy_nueva = ¡TU MEJOR DE HOY!
-fin.mejor_hoy = MEJOR DE HOY: {n}
-fin.nueva_marca = ¡NUEVA MARCA!
-fin.puesto = PUESTO {n}
-fin.mejor = MEJOR: {n}
-fin.para_nombre = ENTER O TOCA|PARA TU NOMBRE
-fin.para_repetir = ENTER O TOCA|PARA REPETIR
-marcas.nuevo_record = ¡NUEVO RECORD!
-marcas.elige = ELIGE TUS TRES LETRAS
-marcas.titulo = MEJORES MARCAS
+fin.titulo = Se acabó la masa
+fin.titulo_reto = Reto del {fecha}
+fin.puntos = {n} puntos
+fin.combo = Combo máximo: {n}
+fin.mejor_hoy_nueva = ¡Tu mejor de hoy!
+fin.mejor_hoy = Mejor de hoy: {n}
+fin.nueva_marca = ¡Nueva marca!
+fin.puesto = Puesto {n}
+fin.mejor = Mejor: {n}
+fin.para_nombre = Enter o toca|para poner tu nombre
+fin.para_repetir = Enter o toca|para repetir
+marcas.nuevo_record = ¡Nuevo récord!
+marcas.elige = Elige tus tres letras
+marcas.titulo = Mejores marcas
 
 # ---------- RETO DIARIO ----------
-reto.titulo = RETO DIARIO
-reto.regla = REGLA DE HOY
-reto.explica = LAS MISMAS OLEADAS Y JEFES|PARA TODOS, SOLO HOY
-reto.mejor = TU MEJOR HOY: {n}
-reto.sin_jugar = AUN NO HAS JUGADO HOY
-reto.racha_un_dia = RACHA: 1 DIA
-reto.racha = RACHA: {n} DIAS
+reto.titulo = Reto diario
+reto.regla = Regla de hoy
+reto.explica = Las mismas oleadas y jefes|para todos, solo hoy
+reto.mejor = Tu mejor hoy: {n}
+reto.sin_jugar = Aún no has jugado hoy
+reto.racha_un_dia = Racha: 1 día
+reto.racha = Racha: {n} días
 # Cuenta lo que hace cada regla: si cambias el efecto, que siga siendo verdad
-regla.1.nombre = DOBLE O NADA
-regla.1.efecto = 2 RACIONES Y PUNTOS DOBLES
-regla.2.nombre = SIN CHOCOLATE
-regla.2.efecto = PERO CAEN MAS MEJORAS
-regla.3.nombre = CHOCOLATADA
-regla.3.efecto = EMPIEZAS CON 3 JARRAS
-regla.4.nombre = FUEGO FUERTE
-regla.4.efecto = EL ACEITE SE CALIENTA ANTES
-regla.5.nombre = PIES LIGEROS
-regla.5.efecto = EL CHURRERO CORRE MAS
+regla.1.nombre = Doble o nada
+regla.1.efecto = 2 raciones y puntos dobles
+regla.2.nombre = Sin chocolate
+regla.2.efecto = Pero caen más mejoras
+regla.3.nombre = Chocolatada
+regla.3.efecto = Empiezas con 3 jarras
+regla.4.nombre = Fuego fuerte
+regla.4.efecto = El aceite se calienta antes
+regla.5.nombre = Pies ligeros
+regla.5.efecto = El churrero corre más
 
 # ---------- LOGROS ----------
-logro.primero.nombre = PRIMER MOJETE
-logro.primero.reto = VENCE A UN JEFE
-logro.trio.nombre = TRES DE TRES
-logro.trio.reto = VENCE A 3 JEFES EN UNA PARTIDA
-logro.martillo.nombre = A PURO CHURRO
-logro.martillo.reto = VENCE A UN JEFE SIN USAR CHOCOLATE
-logro.intacto.nombre = INTOCABLE
-logro.intacto.reto = VENCE A UN JEFE SIN PERDER RACIONES
-logro.cadena.nombre = CADENA
-logro.cadena.reto = LLEGA A UN COMBO DE 20
-logro.eterna.nombre = CADENA ETERNA
-logro.eterna.reto = LLEGA A UN COMBO DE 60
-logro.rojo.nombre = MANO DE CHURRERO
-logro.rojo.reto = MOJA A 100 CON EL ACEITE EN SU PUNTO
-logro.fria.nombre = CABEZA FRIA
-logro.fria.reto = OLEADA 6 SIN QUEMAR EL ACEITE
-logro.bombazo.nombre = CHOCOLATAZO
-logro.bombazo.reto = EMPAPA A 8 DE UNA SOLA VEZ
-logro.oscuras.nombre = A OSCURAS
-logro.oscuras.reto = UN APAGON SIN PERDER RACIONES
-logro.veterano.nombre = VETERANO
-logro.veterano.reto = LLEGA A LA OLEADA 10
-logro.leyenda.nombre = LEYENDA
-logro.leyenda.reto = LLEGA A LA OLEADA 20
+logro.primero.nombre = Primer mojete
+logro.primero.reto = Vence a un jefe
+logro.trio.nombre = Tres de tres
+logro.trio.reto = Vence a 3 jefes en una partida
+logro.martillo.nombre = A puro churro
+logro.martillo.reto = Vence a un jefe sin usar chocolate
+logro.intacto.nombre = Intocable
+logro.intacto.reto = Vence a un jefe sin perder raciones
+logro.cadena.nombre = Cadena
+logro.cadena.reto = Llega a un combo de 20
+logro.eterna.nombre = Cadena eterna
+logro.eterna.reto = Llega a un combo de 60
+logro.rojo.nombre = Mano de churrero
+logro.rojo.reto = Moja a 100 con el aceite en su punto
+logro.fria.nombre = Cabeza fría
+logro.fria.reto = Oleada 6 sin quemar el aceite
+logro.bombazo.nombre = Chocolatazo
+logro.bombazo.reto = Empapa a 8 de una sola vez
+logro.oscuras.nombre = A oscuras
+logro.oscuras.reto = Un apagón sin perder raciones
+logro.veterano.nombre = Veterano
+logro.veterano.reto = Llega a la oleada 10
+logro.leyenda.nombre = Leyenda
+logro.leyenda.reto = Llega a la oleada 20

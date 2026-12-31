@@ -1,4 +1,4 @@
-# Moja el churro
+# Moja el churro v2
 
 Requisito: Node.js 22 o superior.
 
@@ -23,17 +23,20 @@ Todo está en la carpeta `personalizar/`: ver `personalizar/LEEME.txt`. No hace 
 - `src/vibrar.ts`: patrones de vibración del móvil
 - `src/eleccion.ts`: mejora permanente a elegir tras cada jefe
 - `src/waves.ts`: formaciones de cada oleada
-- `src/textures.ts`: gráficos generados por código
+- `src/dibujos.ts`, `src/jefes-dibujos.ts`, `src/svg.ts`: dibujos vectoriales
+- `src/alta.ts`, `src/letra.ts`: alta resolución y tamaño de la letra
+- `src/textures.ts`: texturas de reserva, por si un dibujo no cargara
 - `src/imagenes.ts`, `src/textos.ts`, `src/nombres.json`: leen la carpeta `personalizar`
+- `propias.mjs`: detecta qué imágenes ha cambiado el usuario
 - `comprobar.mjs`: revisa esa carpeta (`npm run comprobar`)
 - `src/music.ts`: música original generada por código
 - `src/audio.ts`: efectos de sonido sintetizados
 - `src/records.ts`: tabla de mejores marcas con tres letras (se guarda en cada navegador)
 - `src/scenes/`: intro, partida y tabla de marcas
 
-Licencias de terceros (permiten uso comercial): Phaser (MIT), fuente Press Start 2P (SIL OFL 1.1).
+Licencias de terceros (permiten uso comercial): Phaser (MIT), fuente Fredoka (SIL OFL 1.1).
 Gráficos y sonidos: originales, creados con código.
-    npm run unico    # generar moja-el-churro.html, jugable con doble clic
+    npm run unico    # generar moja-el-churro-v2.html, jugable con doble clic
 
 ## Licencia
 

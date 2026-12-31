@@ -65,7 +65,6 @@ export class GameScene extends Phaser.Scene {
   private recargaBrotes = 0;
   private evento: Evento | null = null;
   private lluvia = 0; private gota = 0; private gotas = 0;
-  private nubes: Phaser.GameObjects.Image[] = [];
   private sombra!: Phaser.GameObjects.Rectangle;
   private pista!: Phaser.GameObjects.Text;
   private halo!: Phaser.GameObjects.Image; // luz bajo Brasa con el dedo en la franja
@@ -113,29 +112,26 @@ export class GameScene extends Phaser.Scene {
     this.cuenta = { jefes: 0, rojas: 0, bloqueos: 0, bombasJefe: 0, danoJefe: 0, danoOleada: 0, desdeInicio: this.oleada === 0 };
 
     this.estrellas = new Estrellas(this);
-    this.nubes = [[90, 260, 6, 5], [470, 520, 7, 6], [240, 60, 8, 4]].map(([x, y, sx, sy]) =>
-      this.add.image(x, y, 'brillo').setScale(sx, sy).setAlpha(0.2).setBlendMode('ADD').setDepth(-12));
-    this.sombra = this.add.rectangle(270, 417, ANCHO, 835, 0x000000, 0).setDepth(-4);
+    this.sombra = this.add.rectangle(270, 417, ANCHO, 835, 0x1a1238, 0).setDepth(-4);
     this.cambiarSector();
-    this.add.image(270, ALTO, 'brillo').setTint(0xc23a10).setAlpha(0.45).setScale(7, 3).setBlendMode('ADD').setDepth(-5);
     this.add.image(270, ALTO, 'fundicion').setOrigin(0.5, 1).setDepth(1);
     this.micelio = this.add.graphics().setDepth(2);
-    this.brillo = this.add.image(270, JUGADOR.y, 'brillo').setTint(0xff6a14).setBlendMode('ADD').setDepth(3);
+    this.brillo = this.add.image(270, JUGADOR.y, 'brillo').setTint(0xff8a1e).setDepth(3);
     this.brasa = new Brasa(this, 270, JUGADOR.y);
     this.brasa.setDepth(5);
-    this.cupula = this.add.circle(270, JUGADOR.y, 56, 0xe8edf2, 0.12).setStrokeStyle(4, 0xe8edf2, 0.9).setDepth(6).setVisible(false);
+    this.cupula = this.add.circle(270, JUGADOR.y, 62, 0xffffff, 0.35).setStrokeStyle(5, 0x3a9bd0, 0.9).setDepth(6).setVisible(false);
 
     this.polvo = this.add.particles(0, 0, 'px', {
       speed: { min: 60, max: 280 }, angle: { min: 180, max: 360 }, lifespan: { min: 120, max: 420 }, gravityY: 500,
-      scale: { start: 1.2, end: 0 }, tint: [0xffe06a, 0xff7a1a, 0xffffff], emitting: false,
+      scale: { start: 1.2, end: 0 }, tint: [0xffe06a, 0xe8432e, 0xffffff], emitting: false,
     }).setDepth(8);
     this.restos = this.add.particles(0, 0, 'px', {
       speed: { min: 60, max: 300 }, lifespan: { min: 250, max: 650 }, gravityY: 320, scale: { start: 2.2, end: 0 },
-      tint: [0x6b3416, 0xa85a28, 0xfff6e6, 0xffd890], emitting: false,
+      tint: [0x6b3416, 0xa85a28, 0xffffff, 0x8a4a24], emitting: false,
     }).setDepth(7);
     this.vapor = this.add.particles(0, 0, 'px', {
       speedY: { min: -170, max: -70 }, speedX: { min: -60, max: 60 }, lifespan: 700,
-      scale: { start: 2, end: 5 }, alpha: { start: 0.5, end: 0 }, tint: 0xd8d0dc, emitting: false,
+      scale: { start: 2, end: 5 }, alpha: { start: 0.5, end: 0 }, tint: 0x9a8a90, emitting: false,
     }).setDepth(8);
 
     this.controles = new Controles(this);
@@ -165,7 +161,7 @@ export class GameScene extends Phaser.Scene {
       this.dedoCompartir = -1;
       if (!pulsado || !b?.toca(p) || !this.diario) return;
       void compartir(this.diario, this.puntos, this.oleada, this.comboMax).then(r => {
-        if (r !== 'compartido' && this.btnCompartir === b) this.flotante(270, 780, T(r === 'copiado' ? 'partida.copiado' : 'partida.no_copiado'), '#ffe06a', 13, 2500);
+        if (r !== 'compartido' && this.btnCompartir === b) this.flotante(270, 780, T(r === 'copiado' ? 'partida.copiado' : 'partida.no_copiado'), '#d8321e', 13, 2500);
       });
     });
 
@@ -185,11 +181,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   private cambiarSector() {
-    const s = SECTORES[Math.floor(Math.max(0, this.oleada) / JEFE.cada) % SECTORES.length];
-    this.cameras.main.setBackgroundColor(s.fondo);
-    for (const n of this.nubes) n.setTint(s.nube);
-    this.estrellas.tinte(s.estrellas);
-    return s.nombre;
+    const n = Math.floor(Math.max(0, this.oleada) / JEFE.cada) % SECTORES.length;
+    this.estrellas.lugar(n);
+    return SECTORES[n].nombre;
   }
 
   private confirmar() {
@@ -309,7 +303,7 @@ export class GameScene extends Phaser.Scene {
     if (this.combo >= 20) this.logro('cadena');
     if (this.combo >= 60) this.logro('eterna');
     if (this.multiplicador > antes) {
-      this.flotante(this.brasa.x, this.brasa.y - 90, T('partida.combo', { n: this.multiplicador }), '#ffe06a', 18, 1100);
+      this.flotante(this.brasa.x, this.brasa.y - 90, T('partida.combo', { n: this.multiplicador }), '#d8321e', 18, 1100);
       sfx.listo();
     }
   }
@@ -364,7 +358,7 @@ export class GameScene extends Phaser.Scene {
     } else if (forjando && this.recarga <= 0) this.golpeYunque();
 
     b.animar(this.recarga / FORJA.cadencia, forjando, this.calor, (this.vx / JUGADOR.velMax) * 6);
-    this.brillo.setPosition(b.x, b.y).setAlpha(0.2 + this.calor * 0.6).setScale(1.4 + this.calor);
+    this.brillo.setPosition(b.x, b.y).setAlpha(0.15 + this.calor * 0.5).setScale(1.4 + this.calor);
     this.cupula.setPosition(b.x, b.y).setVisible(this.escudo);
   }
 
@@ -685,8 +679,8 @@ export class GameScene extends Phaser.Scene {
       for (let k = 1; k < u.length; k++) {
         const a = u[k - 1].o, b = u[k].o;
         if (u[k].i - u[k - 1].i > 1) continue; // hilo roto si falta un miembro
-        this.micelio.lineStyle(6, 0x6b3416, 0.6).lineBetween(a.x, a.y, b.x, b.y);
-        this.micelio.lineStyle(2, 0xd08a50, 0.8).lineBetween(a.x, a.y, b.x, b.y);
+        this.micelio.lineStyle(6, 0x8a4a24, 0.45).lineBetween(a.x, a.y, b.x, b.y);
+        this.micelio.lineStyle(2, 0xfff3e0, 0.7).lineBetween(a.x, a.y, b.x, b.y);
       }
     }
   }
@@ -718,7 +712,7 @@ export class GameScene extends Phaser.Scene {
         this.temblor(120, 0.008); sfx.chapoteo();
       });
     }
-    this.flotante(x, y, `+${pts}`, '#ffe06a', 24, 1500);
+    this.flotante(x, y, `+${pts}`, '#d8321e', 24, 1500);
     this.mensaje(T(this.maxBombas ? 'partida.jefe_vencido_bomba' : 'partida.jefe_vencido'), 2000);
     this.soltarMejora(x, y);
     this.espera = 3;
@@ -798,7 +792,7 @@ export class GameScene extends Phaser.Scene {
     e.o.destroy();
     sfx.chapoteo();
     if (e.tipo === 'saco') { this.congelado = 0.05; this.temblor(130, 0.006); }
-    this.flotante(x, y, `+${pts}`, roja ? '#ff9a26' : '#ffffff', roja ? 18 : 13, 650);
+    this.flotante(x, y, `+${pts}`, roja ? '#d95f00' : '#4a2418', roja ? 18 : 13, 650);
     if (e.tipo === 'vaina') for (const l of [-1, 0, 1]) this.soltarLibre('larva', x + l * 16, y, l * 70, 135 + this.oleada * 4, 120);
     if (e.tipo === 'mena') { this.soltarMejora(x, y); return; }
     this.bajas += e.tipo === 'larva' || e.tipo === 'escoria' ? 0.4 : 1;
@@ -842,10 +836,10 @@ export class GameScene extends Phaser.Scene {
     this.pintarHud();
     this.pista.setVisible(false);
     this.tweens.killTweensOf(this.aviso);
-    this.add.rectangle(270, 400, ANCHO, 330, 0x1d1420, 0.94).setDepth(39);
-    this.add.rectangle(270, 236, ANCHO, 4, 0xff7a1a).setDepth(39);
-    this.add.rectangle(270, 564, ANCHO, 4, 0xff7a1a).setDepth(39);
-    this.aviso.setPosition(270, 400).setAlpha(1).setScale(1);
+    this.add.rectangle(270, 400, ANCHO, 330, 0xfff6e8, 0.97).setDepth(39);
+    this.add.rectangle(270, 236, ANCHO, 4, 0xe8432e).setDepth(39);
+    this.add.rectangle(270, 564, ANCHO, 4, 0xe8432e).setDepth(39);
+    this.aviso.setPosition(270, 400).setAlpha(1).setScale(1).setLineSpacing(2).setStroke('#fff6e8', 0);
     const titulo = this.diario ? T('fin.titulo_reto', { fecha: diaMes(this.diario) }) : T('fin.titulo');
     const marca = this.diario ? (recordReto ? T('fin.mejor_hoy_nueva') : T('fin.mejor_hoy', { n: mejorDe(this.diario) }))
       : this.puesto === 0 ? T('fin.nueva_marca') : entra ? T('fin.puesto', { n: this.puesto + 1 }) : T('fin.mejor', { n: mejor() });
@@ -861,25 +855,25 @@ export class GameScene extends Phaser.Scene {
   private crearHud() {
     const texto = (x: number, y: number, t: string, tam: number, color: string) =>
       this.add.text(x, y, t, { fontFamily: FUENTE, fontSize: `${tam}px`, color, align: 'center', lineSpacing: 14 }).setDepth(30);
-    this.txtPuntos = texto(18, 18, '', 16, '#ffffff');
-    this.txtCombo = texto(170, 16, '', 18, '#ffe06a').setOrigin(0.5, 0);
-    this.txtOleada = texto(ANCHO - 18, 18, '', 16, '#ffc58a').setOrigin(1, 0);
-    this.txtJefe = texto(270, 52, '', 13, '#ff9ac8').setOrigin(0.5, 0);
+    this.txtPuntos = texto(18, 18, '', 16, '#4a2418');
+    this.txtCombo = texto(170, 16, '', 18, '#d8321e').setOrigin(0.5, 0);
+    this.txtOleada = texto(ANCHO - 18, 18, '', 16, '#8a5436').setOrigin(1, 0);
+    this.txtJefe = texto(270, 52, '', 13, '#b3261e').setOrigin(0.5, 0);
     this.barra = this.add.graphics().setDepth(29);
-    this.txtCalor = texto(270, 864, T('calor.normal'), 12, '#ffe9c8').setOrigin(0.5, 0);
-    this.halo = this.add.image(270, 918, 'brillo').setTint(0xff8a2a).setScale(2.2, 1).setBlendMode('ADD').setDepth(28).setVisible(false);
-    this.pista = texto(270, 640, '', 14, '#ffe9c8').setOrigin(0.5).setBackgroundColor('#1d1420').setPadding(12, 10, 12, 10).setVisible(false);
-    this.txtLogro = texto(270, 172, '', 14, '#ffe06a').setOrigin(0.5).setBackgroundColor('#5a2410').setPadding(12, 10, 12, 10).setDepth(42).setVisible(false);
+    this.txtCalor = texto(270, 866, T('calor.normal'), 12, '#ffffff').setOrigin(0.5, 0).setStroke('#b02c1a', 4);
+    this.halo = this.add.image(270, 918, 'brillo').setTint(0xffe06a).setScale(2.2, 0.8).setDepth(28).setVisible(false);
+    this.pista = texto(270, 640, '', 14, '#4a2418').setOrigin(0.5).setBackgroundColor('#fff6e8').setPadding(12, 10, 12, 10).setVisible(false);
+    this.txtLogro = texto(270, 130, '', 14, '#d8321e').setOrigin(0.5).setBackgroundColor('#ffd24a').setPadding(12, 10, 12, 10).setDepth(42).setVisible(false);
     this.vidasHud = Array.from({ length: JUGADOR.vidas + PERMANENTES.fuego.max }, (_, i) => this.add.image(18 + i * 30, 48, 'racion_1').setOrigin(0).setDepth(29));
     this.bombasHud = Array.from({ length: MARTILLAZO.cantidad + PERMANENTES.bomba.max }, () =>
       this.add.image(0, 64, 'jarra').setScale(2 / 3).setDepth(30));
-    this.botonBomba = this.add.image(BOTON.x, BOTON.y, 'jarra').setDepth(30);
+    this.botonBomba = this.add.image(BOTON.x + 2, BOTON.y + 3, 'jarra').setScale(1.15).setDepth(30);
     this.iconos = {
       abanico: this.add.image(0, 0, 'm_abanico'), fuelle: this.add.image(0, 0, 'm_fuelle'), perfora: this.add.image(0, 0, 'm_perfora'),
     };
     for (const o of Object.values(this.iconos)) o.setDepth(30).setVisible(false);
-    this.aviso = texto(270, 400, '', 24, '#ffe06a').setOrigin(0.5).setDepth(40);
-    this.panelPausa = this.add.rectangle(270, 465, ANCHO, 430, 0x1d1420, 0.94).setDepth(39).setVisible(false);
+    this.aviso = texto(270, 400, '', 24, '#d8321e').setOrigin(0.5).setDepth(40).setStroke('#fff6e8', 9);
+    this.panelPausa = this.add.rectangle(270, 465, ANCHO, 430, 0xfff6e8, 0.97).setDepth(39).setVisible(false);
     this.btnMenu = new Boton(this, 270, 27, 84, 34, T('boton.menu'), 13, 31);
     this.btnSeguir = new Boton(this, 270, 460, 340, 60, T('boton.seguir'), 16, 41, false);
     this.btnSalir = new Boton(this, 270, 620, 340, 60, T('boton.salir'), 16, 41, false);
@@ -891,30 +885,30 @@ export class GameScene extends Phaser.Scene {
     const g = this.barra.clear();
     // Combo: multiplicador y tiempo que queda para seguir la cadena
     const mult = this.multiplicador;
-    this.txtCombo.setVisible(this.combo >= 3).setText(`x${mult}`).setColor(['#a89cae', '#ffe06a', '#ff9a26', '#ff4a12'][mult - 1]);
+    this.txtCombo.setVisible(this.combo >= 3).setText(`x${mult}`).setColor(['#8f6f5c', '#d8321e', '#d95f00', '#d8321e'][mult - 1]);
     if (this.combo >= 3) {
-      g.fillStyle(0x3a2a38).fillRect(140, 40, 60, 5);
-      g.fillStyle(0xffe06a).fillRect(140, 40, 60 * Math.max(0, this.comboT / COMBO.tiempo), 5);
+      g.fillStyle(0x4a2418, 0.2).fillRoundedRect(140, 42, 60, 6, 3);
+      g.fillStyle(0xe8432e).fillRoundedRect(140, 42, 60 * Math.max(0, this.comboT / COMBO.tiempo), 6, 3);
     }
     const caliente = this.calor >= this.umbralRojo;
     // Franja de solo mover: dos flechas siguen a Brasa y se encienden al moverse sin forjar
     const mueve = this.controles.soloMueve;
     const cx = Phaser.Math.Clamp(Math.round(this.brasa.x / 3) * 3, 174, ANCHO - 60);
     this.halo.setVisible(mueve && !this.fin).setPosition(cx, 918);
-    g.fillStyle(mueve ? 0xffe06a : 0x6a5a68);
-    for (const l of [-1, 1]) for (let f = -4; f <= 4; f++) g.fillRect(cx + l * (39 - Math.abs(f) * 5) - 6, 916 + f * 4, 12, 4);
+    g.lineStyle(8, mueve ? 0xffe06a : 0xf6aa9d);
+    for (const l of [-1, 1]) g.beginPath().moveTo(cx + l * 22, 906).lineTo(cx + l * 36, 920).lineTo(cx + l * 22, 934).strokePath();
+    g.fillStyle(mueve ? 0xffe06a : 0xf6aa9d);
+    for (const l of [-1, 1]) for (const [a, b] of [[22, 906], [22, 934]]) g.fillCircle(cx + l * a, b, 4);
     // La barra de calor es el borde de la franja: el dedo no la tapa
     const x = 12, y = FRANJA.y + 6, w = ANCHO - 24, h = 12;
-    g.fillStyle(0x0b0710).fillRect(x - 4, y - 4, w + 8, h + 8);
-    g.fillStyle(this.bloqueo > 0 ? 0x8a8090 : this.tiempos.fuelle > 0 ? 0x5fd8ff : caliente ? 0xff4a12 : 0xffb030).fillRect(x, y, w * Math.min(1, this.calor), h);
-    g.fillStyle(0x0b0710);
-    for (let i = 1; i < 43; i++) g.fillRect(x + i * 12 - 1, y, 2, h); // tramos, como un termómetro
-    g.fillStyle(0xffffff).fillRect(x + w * this.umbralRojo, y - 4, 3, h + 8); // umbral de puntos dobles
+    g.fillStyle(0xffffff).fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 10);
+    const lleno = w * Math.min(1, this.calor);
+    if (lleno > 4) g.fillStyle(this.bloqueo > 0 ? 0xa89a94 : this.tiempos.fuelle > 0 ? 0x3ab4ea : caliente ? 0xf03a1a : 0xffb52e).fillRoundedRect(x, y, lleno, h, Math.min(6, lleno / 2));
+    g.fillStyle(0x4a2418).fillRoundedRect(x + w * this.umbralRojo - 2, y - 7, 5, h + 14, 2.5); // umbral de puntos dobles
     encajar(this.txtCalor.setText(T(this.bloqueo > 0 ? 'calor.quemado' : caliente ? 'calor.a_punto' : 'calor.normal')), 12, 300);
 
     // Botón para lanzar la bomba; las que quedan se ven arriba
-    g.fillStyle(0x0b0710).fillRect(BOTON.x - 44, BOTON.y - 32, 88, 64);
-    g.lineStyle(3, this.bombas ? 0xff7a1a : 0x4a3a48).strokeRect(BOTON.x - 44, BOTON.y - 32, 88, 64);
+    g.fillStyle(this.bombas ? 0xffd24a : 0xf0c8b4).fillRoundedRect(BOTON.x - 46, BOTON.y - 30, 92, 66, 20);
     this.botonBomba.setAlpha(this.bombas ? 1 : 0.18);
     const nb = this.maxBombas;
     this.bombasHud.forEach((o, i) => o.setVisible(i < nb).setX(ANCHO - 32 - (nb - 1 - i) * 28).setAlpha(i < this.bombas ? 1 : 0.18));
@@ -931,15 +925,15 @@ export class GameScene extends Phaser.Scene {
       if (t <= 0) continue;
       const ix = 40 + n++ * 54;
       o.setPosition(ix, 114);
-      g.fillStyle(0x3a2a38).fillRect(ix - 22, 141, 45, 6);
-      g.fillStyle(MEJORAS[k].color).fillRect(ix - 22, 141, 45 * (t / this.duracion(k)), 6);
+      g.fillStyle(0x4a2418, 0.2).fillRoundedRect(ix - 22, 141, 45, 7, 3.5);
+      g.fillStyle(MEJORAS[k].color).fillRoundedRect(ix - 22, 141, 45 * (t / this.duracion(k)), 7, 3);
     }
 
     encajar(this.txtJefe.setVisible(!!this.jefe).setText(this.jefe?.nombre ?? ''), 13, 260);
     if (this.jefe) {
       const j = this.jefe;
-      g.fillStyle(0x0b0710).fillRect(150, 72, 240, 16);
-      g.fillStyle(j.furioso ? 0xff3a5a : 0xff5fa8).fillRect(154, 76, 232 * Math.max(0, j.vida / j.vidaMax), 8);
+      g.fillStyle(0xffffff).fillRoundedRect(150, 74, 240, 16, 8);
+      g.fillStyle(j.furioso ? 0xd8321e : 0xff6a4a).fillRoundedRect(154, 78, 232 * Math.max(0.03, j.vida / j.vidaMax), 8, 4);
     }
   }
 }

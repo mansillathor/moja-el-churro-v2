@@ -1,18 +1,19 @@
 import Phaser from 'phaser';
 
-const ARRIBA = 22, GOLPE = -97; // ángulos del martillo
+const ARRIBA = 22, GOLPE = -97; // ángulos de la espumadera
+const Y_CUERPO = -8;
 
-// Churrero con su perol: cuerpo detrás, aceite burbujeando y espumadera que gira desde el hombro
+// Churrero con su perol: cuerpo detrás, churros en el aceite y mano que gira con la espumadera
 export class Brasa extends Phaser.GameObjects.Container {
   private cuerpo: Phaser.GameObjects.Image;
   private martillo: Phaser.GameObjects.Image;
   private lingote: Phaser.GameObjects.Image;
 
   constructor(s: Phaser.Scene, x: number, y: number) {
-    const cuerpo = s.add.image(0, 0, 'brasa');
+    const cuerpo = s.add.image(0, Y_CUERPO, 'brasa');
     const yunque = s.add.image(0, 42, 'yunque').setOrigin(0.5, 1);
-    const lingote = s.add.image(0, 12, 'lingote').setScale(1.4, 1);
-    const martillo = s.add.image(28, 0, 'martillo').setOrigin(0.5, 1).setAngle(ARRIBA);
+    const lingote = s.add.image(0, 13, 'lingote');
+    const martillo = s.add.image(29, 17, 'martillo').setOrigin(0.5, 1).setAngle(ARRIBA);
     super(s, x, y, [cuerpo, yunque, lingote, martillo]);
     this.cuerpo = cuerpo; this.martillo = martillo; this.lingote = lingote;
     s.add.existing(this);
@@ -23,8 +24,8 @@ export class Brasa extends Phaser.GameObjects.Container {
     const r = Phaser.Math.Clamp(resto, 0, 1);
     const L = Phaser.Math.Linear;
     this.martillo.setAngle(r > 0.35 ? L(ARRIBA, GOLPE, (r - 0.35) / 0.65) : forjando ? L(GOLPE, ARRIBA, r / 0.35) : ARRIBA).setScale(1);
-    this.cuerpo.setAngle(inclinacion).setY(r > 0.7 ? 2 : 0);
-    this.lingote.setAlpha(0.65 + calor * 0.35).setScale(1.4, 1 + calor * 0.5);
+    this.cuerpo.setAngle(inclinacion).setY(Y_CUERPO + (r > 0.7 ? 2 : 0));
+    this.lingote.setAlpha(0.75 + calor * 0.25).setY(13 - calor * 2 + (r > 0.7 ? 1.5 : 0));
   }
 
   /** Chocolatazo, p de 0 a 1: la espumadera crece en alto y cae */

@@ -1,5 +1,5 @@
 // Tabla de mejores marcas con tres letras. Se guarda solo en este navegador.
-const CLAVE = 'churro.tabla', CLAVE_ANTIGUA = 'churro.record', CLAVE_NOMBRE = 'churro.nombre';
+const CLAVE = 'churro2.tabla', CLAVE_ANTIGUA = 'churro2.record', CLAVE_NOMBRE = 'churro2.nombre';
 const MAXIMO = 5;
 
 export interface Marca { nombre: string; puntos: number }

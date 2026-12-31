@@ -21,7 +21,7 @@ export const REGLAS: Regla[] = [
   { nombre: T('regla.5.nombre'), efecto: T('regla.5.efecto'), velocidad: 1.3 },
 ];
 
-const CLAVE = 'churro.diario';
+const CLAVE = 'churro2.diario';
 interface Estado { fecha: string; mejor: number; oleada: number; racha: number }
 
 const dos = (n: number) => String(n).padStart(2, '0');

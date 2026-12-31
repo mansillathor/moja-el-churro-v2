@@ -195,11 +195,11 @@ class Geoda extends Jefe {
       if (r.t < RAYO.aviso) {
         // Aviso: columna tenue que se estrecha hasta disparar
         const p = r.t / RAYO.aviso;
-        this.g.fillStyle(0xffe0a8, 0.1 + p * 0.12).fillRect(r.x - RAYO.ancho, 0, RAYO.ancho * 2, SUELO_Y);
-        this.g.fillStyle(0xffffff, 0.4 + p * 0.5).fillRect(r.x - 2, 0, 4, SUELO_Y);
+        this.g.fillStyle(0xe8432e, 0.1 + p * 0.14).fillRect(r.x - RAYO.ancho, 0, RAYO.ancho * 2, SUELO_Y);
+        this.g.fillStyle(0xc93522, 0.4 + p * 0.5).fillRect(r.x - 2, 0, 4, SUELO_Y);
       } else {
         if (antes < RAYO.aviso && r === this.rayos[0]) a.rayo();
-        this.g.fillStyle(0xe0a860, 0.6).fillRect(r.x - RAYO.ancho - 6, 0, RAYO.ancho * 2 + 12, SUELO_Y);
+        this.g.fillStyle(0xb5702c, 0.7).fillRect(r.x - RAYO.ancho - 6, 0, RAYO.ancho * 2 + 12, SUELO_Y);
         this.g.fillStyle(0xfffaf0, 1).fillRect(r.x - RAYO.ancho + 6, 0, RAYO.ancho * 2 - 12, SUELO_Y);
       }
     }
@@ -293,14 +293,13 @@ class Prensa extends Jefe {
   // Barra que lo sujeta al techo y sombra de aviso en el suelo
   private pintar() {
     const { x, y } = this.o, g = this.g.clear(), alto = Math.max(0, y - 60);
-    g.fillStyle(0x2a2430).fillRect(x - 18, 0, 36, alto);
-    g.fillStyle(0x59606e).fillRect(x - 12, 0, 24, alto);
-    g.fillStyle(0x98a2b0).fillRect(x - 12, 0, 6, alto);
-    g.fillStyle(0xd8382e);
-    for (let k = 20; k < alto; k += 44) g.fillRect(x - 18 + (k % 88 ? 0 : 24), k, 12, 9); // cinta de clausurado
+    g.fillStyle(0x93a2b8).fillRect(x - 13, 0, 26, alto);
+    g.fillStyle(0xc3cede).fillRect(x - 13, 0, 17, alto);
+    g.fillStyle(0xe8432e);
+    for (let k = alto - 26; k > -16; k -= 44) g.fillRect(x - 13, Math.max(0, k), 26, Math.min(12, k + 12)); // anillas de clausurado
     if (this.estado === 'avisa' || this.estado === 'cae') {
-      g.fillStyle(0xff3a1a, 0.12 + 0.1 * Math.abs(Math.sin(this.reloj * 14))).fillRect(this.xObjetivo - 72, 0, 144, SUELO_Y);
-      g.fillStyle(0xff5a2a, 0.9).fillRect(this.xObjetivo - 72, SUELO_Y - 8, 144, 8);
+      g.fillStyle(0xe8432e, 0.14 + 0.12 * Math.abs(Math.sin(this.reloj * 14))).fillRect(this.xObjetivo - 72, 0, 144, SUELO_Y);
+      g.fillStyle(0xc93522, 0.9).fillRoundedRect(this.xObjetivo - 72, SUELO_Y - 8, 144, 8, 4);
     }
   }
 

@@ -1,5 +1,5 @@
-CÓMO CAMBIAR EL JUEGO SIN TOCAR CÓDIGO
-======================================
+CÓMO CAMBIAR MOJA EL CHURRO v2 SIN TOCAR CÓDIGO
+===============================================
 
 1. Cambia lo que quieras en esta carpeta (imágenes, textos o sonidos).
 2. Doble clic en "1 PROBAR": se abre el juego en tu ordenador. Al guardar
@@ -7,59 +7,81 @@ CÓMO CAMBIAR EL JUEGO SIN TOCAR CÓDIGO
 3. Si te gusta, doble clic en "2 PUBLICAR": revisa todo, te enseña qué va a
    subir y te pregunta antes de publicarlo.
 
-¿TE HAS EQUIVOCADO? Borra ese archivo (o esa línea del texto) y vuelve el
-original. No se puede romper el juego desde aquí.
+Esta carpeta es solo de la v2. La del juego anterior es otra y no se mezclan.
+
+¿TE HAS EQUIVOCADO? Borra ese archivo (o esa línea del texto) y el juego
+vuelve a usar el original. No se puede romper el juego desde aquí.
 
 
 IMÁGENES (carpeta "imagenes")
 -----------------------------
 Sustituye el archivo por otro CON EL MISMO NOMBRE. Tiene que ser PNG, y con
 fondo transparente para que no se vea un recuadro.
-Sirve cualquier tamaño: el juego lo ajusta al hueco sin deformarlo. Queda
-mejor si respetas la proporción de la lista. Los dibujos son pequeños en
-pantalla: funcionan mejor formas simples y colores vivos.
+Sirve cualquier tamaño: el juego lo ajusta al hueco sin deformarlo. Para que
+quede nítido y llene el hueco, usa el tamaño de la lista (o el doble).
 
-  churrero                 78 x 84     el protagonista
-  perol                    69 x 27     delante del protagonista
-  espumadera               30 x 42     la que sube y baja
-  churro-perol             27 x 6      el churro sobre el perol
-  jarra                    39 x 42     el chocolatazo (botón y marcador)
-  racion-1, racion-2       24 x 30     una vida: se alternan para moverse
-  racion-vacia             24 x 30     una vida perdida
-  churro                   12 x 30     tu disparo
-  churro-a-punto           12 x 30     disparo con el aceite en su punto
-  churro-crujiente         12 x 30     disparo que atraviesa
-  gota-chocolate           18 x 18     el disparo de los enemigos
-  enemigo-taza             48 x 36
-  enemigo-aguja            30 x 39
-  enemigo-saco             54 x 45
-  enemigo-pan-duro         48 x 33     el que solo cede con aceite en su punto
-  enemigo-bote-azucar      42 x 45
-  enemigo-mosca            30 x 21
-  terron, terron-dorado    42 x 33     los de la lluvia
-  jefe-cafetera            184 x 168   y jefe-cafetera-ataque
-  jefe-azucarero           152 x 152   y jefe-azucarero-ataque
-  jefe-azucarero-sobre     48 x 24     los sobres que lo protegen
-  jefe-inspector           144 x 144   y jefe-inspector-ataque
+Para que encaje con el resto: dibujo plano, colores vivos, sin contorno negro
+y sin sombra en el suelo. Se ven pequeños: mejor formas simples.
+
+  PROTAGONISTA (son cuatro piezas que se montan juntas)
+  churrero                 240 x 396   cuerpo; el perol le tapa la parte de abajo
+  perol                    384 x 140   delante del cuerpo, con el fuego debajo
+  churro-perol             188 x 32    los churros que flotan en el aceite
+  espumadera               112 x 256   con la mano abajo: gira desde ese punto
+
+  DISPAROS Y VIDAS
+  churro                   84 x 136    tu disparo
+  churro-a-punto           84 x 136    con el aceite en su punto
+  churro-crujiente         84 x 136    el que atraviesa
+  gota-chocolate           76 x 104    el disparo de los enemigos: que destaque
+  jarra                    188 x 168   el chocolatazo (botón y marcador)
+  racion-1, racion-2       96 x 120    una vida: se alternan para moverse
+  racion-vacia             96 x 120    una vida perdida
+
+  ENEMIGOS
+  enemigo-taza             288 x 200
+  enemigo-aguja            108 x 196   la cucharilla
+  enemigo-saco             240 x 232
+  enemigo-pan-duro         232 x 152   solo cede con el aceite en su punto
+  enemigo-bote-azucar      184 x 212
+  enemigo-mosca            160 x 100
+  terron                   160 x 164   los de la lluvia
+  terron-dorado            176 x 180   el que da mejoras
+
+  JEFES
+  jefe-cafetera            736 x 696   y jefe-cafetera-ataque
+  jefe-inspector           576 x 576   y jefe-inspector-ataque
+  jefe-azucarero-ataque    624 x 608   el que se ve siempre
+  jefe-azucarero           624 x 608   de reserva: ahora mismo no sale
+  jefe-azucarero-sobre     200 x 104   los sobres que lo protegen
+  La imagen "-ataque" es la que se ve cuando se les puede hacer daño: tiene
+  que distinguirse bien de la normal.
+
+  MEJORAS QUE CAEN
   mejora-abanico, mejora-aceite, mejora-crujiente,
-  mejora-escudo, mejora-bomba   45 x 45     las que caen
-  titulo-M, titulo-O, titulo-J, titulo-A   83 x 113   letras de la portada
-  titulo-EL                83 x 55
-  titulo-CHURRO            498 x 106
-  mostrador                540 x 126   la parte de abajo
+  mejora-escudo, mejora-bomba   184 x 192
 
-En los jefes, la imagen "-ataque" es la que se ve cuando se les puede hacer
-daño: tiene que distinguirse bien de la normal.
+  PORTADA Y ESCENARIO
+  titulo-M                 472 x 496
+  titulo-O                 448 x 496
+  titulo-J                 352 x 496
+  titulo-A                 432 x 496
+  titulo-EL                360 x 296
+  titulo-CHURRO            2040 x 552
+  mostrador                1080 x 252  la parte de abajo
 
 Dos archivos que no están y puedes añadir:
-  fondo                    540 x 960   fondo de todas las pantallas (mejor oscuro)
-  titulo                   500 x 300   un título entero, en vez de las letras
+  fondo                    1080 x 1920 un solo fondo para todas las pantallas.
+                           Mejor claro. Sustituye a las cuatro plazas que
+                           cambian de color tras cada jefe
+  titulo                   1000 x 600  un título entero, en vez de las letras
 
 
 TEXTOS (archivo "textos.txt")
 -----------------------------
 Ábrelo con doble clic y cambia lo que va a la derecha del signo =
-Las instrucciones están al principio del archivo.
+Las instrucciones están al principio del archivo. En la v2 puedes usar
+mayúsculas, minúsculas y tildes.
 
 
 SONIDOS (carpeta "sonidos")
@@ -93,8 +115,8 @@ El volumen de cada uno se cambia en "volumenes.txt".
 
 ANTES DE PUBLICAR
 -----------------
-- La web y los archivos son públicos. Usa solo imágenes y sonidos tuyos o con
-  permiso: nada de personajes, marcas ni canciones de otros.
+- La web y los archivos son públicos. Usa solo imágenes y sonidos tuyos o
+  con permiso: nada de personajes, marcas ni canciones de otros.
 - Los sonidos pueden llevar dentro el nombre del autor. En las imágenes,
   "2 PUBLICAR" quita esos datos; en los sonidos no.
 - Aquí no se cambia la dificultad: está en src/config.ts.

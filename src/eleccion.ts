@@ -17,20 +17,20 @@ export class Eleccion {
       this.piezas.push(encajar(o, tam, ANCHO_CARTA - 30));
       return o;
     };
-    this.piezas.push(s.add.rectangle(270, 440, ANCHO, 560, 0x1d1420, 0.95).setDepth(32));
-    for (const y of [160, 720]) this.piezas.push(s.add.rectangle(270, y, ANCHO, 4, 0xff7a1a).setDepth(32));
-    texto(270, 200, T('eleccion.titulo'), 20, '#ffe06a');
-    texto(270, 236, T('eleccion.subtitulo'), 12, '#ffc58a');
+    this.piezas.push(s.add.rectangle(270, 440, ANCHO, 560, 0xfff6e8, 0.98).setDepth(32));
+    for (const y of [160, 720]) this.piezas.push(s.add.rectangle(270, y, ANCHO, 4, 0xe8432e).setDepth(32));
+    texto(270, 200, T('eleccion.titulo'), 20, '#d8321e');
+    texto(270, 236, T('eleccion.subtitulo'), 12, '#8a5436');
     opciones.forEach((t, i) => {
       const p = PERMANENTES[t], color = '#' + p.color.toString(16).padStart(6, '0');
-      const caja = s.add.rectangle(270, Y[i], ANCHO_CARTA, ALTO_CARTA, 0x231f2a).setDepth(33);
+      const caja = s.add.rectangle(270, Y[i], ANCHO_CARTA, ALTO_CARTA, 0xffffff).setRounded(18).setDepth(33);
       this.cajas.push(caja);
-      this.piezas.push(caja, s.add.rectangle(270 - ANCHO_CARTA / 2 + 10, Y[i], 10, ALTO_CARTA - 14, p.color).setDepth(34));
+      this.piezas.push(caja, s.add.rectangle(270 - ANCHO_CARTA / 2 + 10, Y[i], 10, ALTO_CARTA - 34, p.color).setRounded(5).setDepth(34));
       texto(270, Y[i] - 24, p.nombre, 16, color);
-      texto(270, Y[i] + 8, p.efecto, 12, '#ffffff');
-      if (p.max > 1) texto(270, Y[i] + 36, T('eleccion.nivel', { n: niveles[t] + 1, max: p.max }), 10, '#a89cae');
+      texto(270, Y[i] + 8, p.efecto, 12, '#4a2418');
+      if (p.max > 1) texto(270, Y[i] + 36, T('eleccion.nivel', { n: niveles[t] + 1, max: p.max }), 10, '#8f6f5c');
     });
-    texto(270, 697, T(esTactil() ? 'eleccion.ayuda.movil' : 'eleccion.ayuda.teclado'), 11, '#a89cae');
+    texto(270, 697, T(esTactil() ? 'eleccion.ayuda.movil' : 'eleccion.ayuda.teclado'), 11, '#8f6f5c');
     this.pintar();
   }
 
@@ -55,7 +55,7 @@ export class Eleccion {
   private pintar() {
     this.cajas.forEach((c, i) => {
       const si = i === this.marcada && !esTactil();
-      c.setFillStyle(si ? 0x5a2410 : 0x231f2a).setStrokeStyle(3, si ? 0xff7a1a : 0x4a3a48);
+      c.setFillStyle(si ? 0xffe39a : 0xffffff).setStrokeStyle(3, si ? 0xe8432e : 0xe6d3c0);
     });
   }
 

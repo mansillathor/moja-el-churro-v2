@@ -38,17 +38,17 @@ export class RecordScene extends Phaser.Scene {
 
     const puntos = tabla()[this.puesto].puntos;
     this.edicion.push(
-      this.texto(270, 130, this.puesto === 0 ? T('marcas.nuevo_record') : T('fin.puesto', { n: this.puesto + 1 }), 24, '#ffe06a'),
-      this.texto(270, 180, T('fin.puntos', { n: puntos }), 16, '#ffffff'),
-      this.texto(270, 236, T('marcas.elige'), 14, '#ffc58a'),
+      this.texto(270, 130, this.puesto === 0 ? T('marcas.nuevo_record') : T('fin.puesto', { n: this.puesto + 1 }), 24, '#d8321e'),
+      this.texto(270, 180, T('fin.puntos', { n: puntos }), 16, '#4a2418'),
+      this.texto(270, 236, T('marcas.elige'), 14, '#8a5436'),
     );
-    this.cursor = this.add.rectangle(RUEDAS[0], Y_LETRA, 112, 112, 0x5a2410, 0.8).setStrokeStyle(3, 0xff7a1a).setDepth(4);
+    this.cursor = this.add.rectangle(RUEDAS[0], Y_LETRA, 112, 112, 0xffffff, 0.9).setRounded(20).setStrokeStyle(3, 0xe8432e).setDepth(4);
     this.edicion.push(this.cursor);
-    this.textos = RUEDAS.map(x => this.texto(x + 4, Y_LETRA + 4, '', 64, '#ffffff'));
+    this.textos = RUEDAS.map(x => this.texto(x + 4, Y_LETRA + 4, '', 64, '#4a2418'));
     for (const x of RUEDAS) {
       this.edicion.push(
-        this.add.triangle(x, Y_SUBE, 0, 40, 30, 0, 60, 40, 0xff7a1a).setDepth(4),
-        this.add.triangle(x, Y_BAJA, 0, 0, 30, 40, 60, 0, 0xff7a1a).setDepth(4),
+        this.add.triangle(x, Y_SUBE, 0, 40, 30, 0, 60, 40, 0xe8432e).setDepth(4),
+        this.add.triangle(x, Y_BAJA, 0, 0, 30, 40, 60, 0, 0xe8432e).setDepth(4),
       );
     }
     this.edicion.push(...this.textos);
@@ -120,9 +120,9 @@ export class RecordScene extends Phaser.Scene {
     for (const o of this.edicion) o.destroy();
     this.edicion = [];
     this.btnGuardar.ver(false);
-    this.texto(270, 170, T('marcas.titulo'), 24, '#ffe06a');
+    this.texto(270, 170, T('marcas.titulo'), 24, '#d8321e');
     tabla().forEach((m, i) =>
-      this.texto(270, 270 + i * 56, `${i + 1}  ${m.nombre}  ${String(m.puntos).padStart(6, '0')}`, 20, i === this.puesto ? '#ff9a26' : '#ffffff'));
+      this.texto(270, 270 + i * 56, `${i + 1}  ${m.nombre}  ${String(m.puntos).padStart(6, '0')}`, 20, i === this.puesto ? '#d95f00' : '#4a2418'));
     this.btnRepetir.ver(true);
     this.btnSalir.ver(true);
   }
